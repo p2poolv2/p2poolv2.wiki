@@ -5,26 +5,26 @@ configurations of payout and consensus mechanism, if required.
 
 At a high level, P2Poolv2 is composed of the following components.
 
-. Stratum server - we are using ckpool here.
-. Controller node - the p2poolv2 controller node that communicates
-  with the stratum node and any other parties if required. In the case
-  of p2poolv2 the other parties are the other miners working on the
-  pool.
+1. Stratum server - we are using ckpool here.
+1. Controller node - the p2poolv2 controller node that communicates
+   with the stratum node and any other parties if required. In the
+   case of p2poolv2 the other parties are the other miners working on
+   the pool.
 
 The image below shows the interaction between the two components.
 
-image::./overview.excalidraw.png[P2poolv2 Component Overview]
+![P2poolv2 Component Overview](./overview.excalidraw.png)
 
 The controller node has the following responsibilities.
 
-. Accept shares from stratum server.
-. Communicate the current pool difficulty and coinbase to stratum
-  server.
-. Run share accounting to decide which miners are paid how much.
-. Communicate with other parties in the pool - other miners - to
-  co-ordinate payouts.
+1. Accept shares from stratum server.
+1. Communicate the current pool difficulty and coinbase to stratum
+   server.
+1. Run share accounting to decide which miners are paid how much.
+1. Communicate with other parties in the pool - other miners - to
+   co-ordinate payouts.
 
-== Stratum Server
+## Stratum Server
 
 We are building a stratum server as a fork of CKPool. CKPool has been
 in production for the longest time and the implementation scales to
@@ -37,4 +37,4 @@ to use in work sent to ASICs miners.
 The fork also provides a ZMQ publishing socket to publish shares that
 meet the difficulty requirement set by the controller node.
 
-image::./ckpool.excalidraw.png[CKPool Fork Responsibilities]
+![CKPool Fork Responsibilities](./ckpool.excalidraw.png)
