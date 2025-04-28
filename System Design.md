@@ -13,7 +13,7 @@ At a high level, P2Poolv2 is composed of the following components.
 
 The image below shows the interaction between the two components.
 
-![P2poolv2 Component Overview](./overview.excalidraw.png)
+<img src='./overview.excalidraw.png' alt='P2Poolv2 Component Overview' width='50%'/>
 
 The controller node has the following responsibilities.
 
@@ -37,4 +37,4 @@ to use in work sent to ASICs miners.
 The fork also provides a ZMQ publishing socket to publish shares that
 meet the difficulty requirement set by the controller node.
 
-![CKPool Fork Responsibilities](./ckpool.excalidraw.png)
+<img src='./ckpool.excalidraw.png' alt='CKPool Fork Responsibilities' width='50%'/>
