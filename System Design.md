@@ -37,4 +37,4 @@ to use in work sent to ASICs miners.
 The fork also provides a ZMQ publishing socket to publish shares that
 meet the difficulty requirement set by the controller node.
 
-<img src='./ckpool.excalidraw.png' alt='CKPool Fork Responsibilities' width='50%'/>
+<img src='./ckpool.excalidraw.png' alt='CKPool Fork Responsibilities' width='25%'/>
