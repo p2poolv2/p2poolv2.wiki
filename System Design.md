@@ -13,8 +13,7 @@ At a high level, P2Poolv2 is composed of the following components.
 
 The image below shows the interaction between the two components.
 
-![Component Interaction](./overview.excalidraw.png "P2Poolv2 Component
-Interaction")
+![Component Interaction](./overview.excalidraw.png "P2Poolv2 Component Interaction")
 
 The controller node has the following responsibilities.
 
@@ -25,3 +24,17 @@ The controller node has the following responsibilities.
 4. Communicate with other parties in the pool - other miners - to
    co-ordinate payouts.
 
+## Stratum Server
+
+We are building a stratum server as a fork of CKPool. CKPool has been
+in production for the longest time and the implementation scales to
+thousands of mining devices of diverse release periods.
+
+We fork CKPool to provide an API that the controller node can invoke
+to 1) update the pool's current difficulty and 2) update the coinbase
+to use in work sent to ASICs miners.
+
+The fork also provides a ZMQ publishing socket to publish shares that
+meet the difficulty requirement set by the controller node.
+
+![CKPool Fork Responsibilities](./ckpool.excalidraw.png "P2Poolv2 CKPool Fork Responsibilities")
