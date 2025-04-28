@@ -1,6 +1,6 @@
 
 Capture requirements and design documents for P2Poolv2.
 
-[[Roadmap]]
+[[Plan]]
 
 [[System Design]]
