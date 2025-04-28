@@ -1,1 +1,4 @@
-Welcome to the p2pool-v2 wiki!
+Hello world
+
+[[Goals]]
+[[System Design]]
