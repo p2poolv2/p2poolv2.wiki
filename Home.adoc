@@ -1,6 +1,6 @@
 
-P2Poolv2 wiki to capture requirements and design documents.
+Capture requirements and design documents for P2Poolv2.
 
-[[Goals]]
+[[Roadmap]]
 
 [[System Design]]
