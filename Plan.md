@@ -42,4 +42,4 @@ A sharechain with capped number of participants.
 
 ## Extend Uncles Chain Design
 
-- [ ] Increase nubmer of uncles to support more miners
+- [ ] Increase number of uncles to support more miners
