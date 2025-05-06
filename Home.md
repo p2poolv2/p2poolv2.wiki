@@ -1,5 +1,34 @@
 
-Capture requirements and design documents for P2Poolv2.
+The wiki captures the motivation for P2Poolv2, lays out the plan for
+building P2Poolv2 and finally presents the system design.
+
+## Motivation
+
+Bitcoin mining pools are centralisation pressure in the bitcoin mining
+industry. We need an open source software stack that can be run by
+participants to fulfil the role of mining pool.
+
+P2Poolv2 is rebooting the original P2Pool for bitcoin with latest
+facilities available in bitcoin and uses modern programming languages
+and libraries like rust-bitcoin.
+
+At a very high level, P2Poolv2 does the following
+
+### ShareChain
+
+Builds a blockchain of mining shares, where all the shares produced by
+all miners are replicated at all the nodes. The accounting of work
+done by miners to determine payouts is run by all participating nodes,
+so no centralised entity controls this accounting.
+
+### Non Custodial Payouts
+
+The payouts are made through the bitcoin block's coinbase, so miners
+are always in control of their rewards. Miners can sell their shares
+to other parties in exchange of bitcoin. The buyers of the shares then
+control the reward from the bitcoin coinbase.
+
+Follow the links to read more.
 
 [[Plan]]
 
