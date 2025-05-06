@@ -13,7 +13,8 @@ At a high level, P2Poolv2 is composed of the following components.
 
 The image below shows the interaction between the two components.
 
-<img src='./images/overview.excalidraw.png' alt='P2Poolv2 Component Overview' width='50%'/>
+![Component overview](images/uplods/overview.excalidraw.png "Component Overview")
+<img src='/images/uploads/overview.excalidraw.png' alt='P2Poolv2 Component Overview' width='50%'/>
 
 The controller node has the following responsibilities.
 
@@ -39,7 +40,7 @@ meet the difficulty requirement set by the controller node.
 
 The image below shows the two interfaces we add to CKPool.
 
-<img src='./images/ckpool.excalidraw.png' alt='CKPool Fork Responsibilities' width='50%'/>
+<img src='/images/ckpool.excalidraw.png' alt='CKPool Fork Responsibilities' width='50%'/>
 
 ## Controller Node
 
@@ -56,4 +57,4 @@ Next we have the controller node that has the responsibilities of
 The image below shows the controller node responsibilities and the IPC
 endpoints.
 
-<img src='./images/controller-node.excalidraw.png' alt='Controller Node Responsibilities' width='50%'/>
+<img src='/images/controller-node.excalidraw.png' alt='Controller Node Responsibilities' width='50%'/>
