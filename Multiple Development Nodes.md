@@ -21,7 +21,9 @@ Run third node. Use `config.2.toml`, runs on port 6886 and connects to
 bootstrap node. This node will automatically discover the second node
 through the bootstrap node and will make a direct connection to it.
 
-```just run config.2.toml`
+```
+just run config.2.toml
+```
 
 
 In the end all **three nodes are directly connected to each other** in
