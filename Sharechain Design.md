@@ -17,16 +17,6 @@ chain.
 
 ## Shares
 
-Here is a simple flow chart:
-
-```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
-
 - share definition
 - replication
 - difficulty adjustment
