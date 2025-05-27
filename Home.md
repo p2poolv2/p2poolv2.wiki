@@ -2,6 +2,18 @@
 The wiki captures the motivation for P2Poolv2, lays out the plan for
 building P2Poolv2 and finally presents the system design.
 
+## Quick Start
+
+To run a node
+
+[Install just](https://github.com/casey/just?tab=readme-ov-file#packages) and run a local node:
+
+```
+just start
+```
+
+To run multiple local nodes for development and testing, see [[Multiple Development Nodes]].
+
 ## Motivation
 
 Bitcoin mining pools are centralisation pressure in the bitcoin mining
