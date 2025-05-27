@@ -35,3 +35,7 @@ Follow the links to read more.
 [[System Design]]
 
 [[Sharechain Design]]
+
+[[Developer Setup Notes]]
+
+[[Presentations]]
