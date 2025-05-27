@@ -50,4 +50,6 @@ Follow the links to read more.
 
 [[Developer Setup Notes]]
 
+[[Multiple Development Nodes]]
+
 [[Presentations]]
