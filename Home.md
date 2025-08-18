@@ -9,8 +9,10 @@ To run a node
 [Install just](https://github.com/casey/just?tab=readme-ov-file#packages) and run a local node:
 
 ```
-just start
+just run
 ```
+
+The above will use the default config file `config.toml`.
 
 To run multiple local nodes for development and testing, see [[Multiple Development Nodes]].
 
