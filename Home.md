@@ -40,12 +40,31 @@ and libraries like rust-bitcoin.
 
 At a very high level, P2Poolv2 does the following
 
-### ShareChain
+### Sharechain
 
 Builds a blockchain of mining shares, where all the shares produced by
 all miners are replicated at all the nodes. The accounting of work
 done by miners to determine payouts is run by all participating nodes,
-so no centralised entity controls this accounting.
+so no centralised entity controls this accounting, and all
+participants can independently compute the rewards due to all miners.
+
+The share chain support uncle blocks to reduce the number of orphan
+blocks.
+
+<img src='images/uploads/uncles-chain.excalidraw.png' alt='Sharechain uncles' width='50%'/>
+
+### Sharechain Blocks
+
+Each share chain block contains a bitcoin block or enough data to
+build the bitcoin block it mined. Apart from pointing to the bitcoin
+block, the share also has the coinbase for the miner who mined the
+share as and a set of transactions for the sharechain.
+
+<img src='images/uploads/sharechain-block.excalidraw.png' alt='Sharechain block' width='50%'/>
+
+The transaction support on sharechain enables miners to trade their
+shares with other miners or market makers in a non-custodial manner as
+described next.
 
 ### Non Custodial Payouts
 
@@ -53,6 +72,14 @@ The payouts are made through the bitcoin block's coinbase, so miners
 are always in control of their rewards. Miners can sell their shares
 to other parties in exchange of bitcoin. The buyers of the shares then
 control the reward from the bitcoin coinbase.
+
+The atomic swap workflow is described
+[here](https://github.com/pool2win/p2pool-v2/blob/main/docs/atomic-swap/p2pool-2-lightinig-example.md)
+
+The scripts that enable the atomic swap over LN are described
+[here](https://github.com/pool2win/p2pool-v2/blob/main/docs/atomic-swap/htlc_scripts.md).
+
+---
 
 Follow the links to read more.
 
@@ -67,3 +94,4 @@ Follow the links to read more.
 [[Multiple Development Nodes]]
 
 [[Presentations]]
+
