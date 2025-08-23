@@ -1,3 +1,4 @@
+## Design Overview
 
 P2Poolv2 is designed to use FOSS components available and to provide
 components that can be used to build FOSS mining pools with various
@@ -26,20 +27,13 @@ The controller node has the following responsibilities.
 
 ## Stratum Server
 
-We are building a stratum server as a fork of CKPool. CKPool has been
-in production for the longest time and the implementation scales to
-thousands of mining devices of diverse release periods.
+We have built a Stratum v1 server from scratch in Rust. The
+implementation allows us to receive shares from ASICs and directly
+save them in a database and broadcast them to the p2p network.
 
-Our fork of CKPool provides an API that the controller node can invoke
-to 1) update the pool's current difficulty and 2) update the coinbase
-to use in work sent to ASICs miners.
-
-The fork also provides a ZMQ publishing socket to publish shares that
-meet the difficulty requirement set by the controller node.
-
-The image below shows the two interfaces we add to CKPool.
-
-<img src='images/uploads/ckpool.excalidraw.png' alt='CKPool Fork Responsibilities' width='50%'/>
+The stratum server is available as a rust crate this repository under
+[stratum
+directory](https://github.com/pool2win/p2pool-v2/tree/main/stratum).
 
 ## Controller Node
 
