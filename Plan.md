@@ -45,4 +45,4 @@ A sharechain with capped number of participants.
 ## Swaps off-chain
 
 - [-] Support off chain atomic swaps between sharechain and btc.
-  There's a PR for this that needs to be merged.[Atomic Swaps PR](https://github.com/pool2win/p2pool-v2/pull/137).
+  There's a PR for this that needs to be merged. [Atomic Swaps PR](https://github.com/pool2win/p2pool-v2/pull/137).
