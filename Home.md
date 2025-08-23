@@ -83,13 +83,15 @@ The scripts that enable the atomic swap over LN are described
 
 Follow the links to read more.
 
+[[Developer Setup Notes]]
+
 [[Plan]]
 
 [[System Design]]
 
-[[Sharechain Design]]
+[[Share Format]]
 
-[[Developer Setup Notes]]
+[[Sharechain Design]]
 
 [[Multiple Development Nodes]]
 

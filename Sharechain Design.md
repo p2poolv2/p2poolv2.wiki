@@ -1,3 +1,4 @@
+## Share Chain 
 
 The sharechain in P2Poolvs is a blockchain of valid weak blocks mined
 by participating miners. We call these valid weak blocks the shares,
