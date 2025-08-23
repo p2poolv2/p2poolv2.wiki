@@ -6,6 +6,18 @@ transaction support.
 
 ## MVP
 
+### Stratum Server
+
+- [x] Build our own stratum server in Rust. [See Stratum crate](https://github.com/pool2win/p2pool-v2/tree/main/stratum).
+- [x] Test with community to make sure we support diverse range of firmware. [See test server](https://test.hydrapool.org).
+- [x] Setup benchmarking for stratum server. [Our apache jbench setup](https://github.com/pool2win/p2pool-v2/tree/main/load-tests).
+
+### PPLNS Server
+
+- [ ] Extend stratum server to track shares for PPLNS accounting.
+- [ ] Use PPLNS accounting to build payout from coinbase.
+
+### Share Chain
 A sharechain with capped number of participants.
 
 - [x] Integrate with stratum server talking to local miners.
@@ -13,33 +25,24 @@ A sharechain with capped number of participants.
 - [x] CLI to query the state of the chain, reset it, etc.
 - [ ] Broadcast shares to the P2P network using bitcoin P2P
   protocol. Implement inv, getdata, etc p2p messages.
-- [ ] Run share accounting from received shares for payout
-  distribution.
-- [ ] Build coinbase for paying out top 20 miners [ignore others for
-  now].
-- [ ] Send the coinbase to stratum server to use in all next workbases.
 - [ ] Compute difficulty based on the participants in the p2p network.
 - [ ] Send the computed difficulty to stratum server for use in
   workbase construction.
 
 ## Transaction Support
 
-- [ ] Add support for transactions using rust-bitcoin.
+- [x] Add support for transactions using rust-bitcoin.
+- [x] Mark transactions as spent.
 
 ## Performance
 
 - [ ] Build a performance test suite.
-- [ ] Revisit async architecture to support parallel processing of events.
 
 ## Swaps
 
-- [ ] Support atomic swaps on chain between sharechain and btc.
 
 
 ## Swaps off-chain
 
-- [ ] Support off chain atomic swaps between sharechain and btc.
-
-## Extend Uncles Chain Design
-
-- [ ] Increase number of uncles to support more miners
+- [-] Support off chain atomic swaps between sharechain and btc.
+  There's a PR for this that needs to be merged.[Atomic Swaps PR](https://github.com/pool2win/p2pool-v2/pull/137).
