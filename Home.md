@@ -87,6 +87,8 @@ Follow the links to read more.
 
 [[Plan]]
 
+[[P2Pool vs P2Poolv2]]
+
 [[System Design]]
 
 [[Share Broadcast and Storage]]
