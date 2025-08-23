@@ -89,7 +89,7 @@ Follow the links to read more.
 
 [[System Design]]
 
-[[Share Format]]
+[[Share Broadcast and Storage]]
 
 [[Sharechain Design]]
 
