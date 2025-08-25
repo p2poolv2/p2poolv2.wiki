@@ -14,7 +14,7 @@ At a high level, P2Poolv2 is composed of the following components.
 
 The image below shows the interaction between the two components.
 
-<img src='images/uploads/overview.excalidraw.png' alt='P2Poolv2 Component Overview' width='50%'/>
+<img src='images/uploads/overview.excalidraw.png' alt='P2Poolv2 Component Overview'/>
 
 The controller node has the following responsibilities.
 
