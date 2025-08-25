@@ -10,6 +10,10 @@ As Satoshi said:
 controlled networks like Napster, but pure P2P networks like Gnutella
 and Tor seem to be holding their own."
 
+## tl;dr
+
+Here's a quick table comparing DATUM and SV2 to P2poolv2.
+
 |                       | DATUM / SV2                | P2Poolv2                               |
 |:----------------------|:---------------------------|:---------------------------------------|
 | Share accounting      | Centralised                | Decentralised                          |
