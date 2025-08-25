@@ -45,7 +45,7 @@ accounting is transparent, it is already too late for the miner that
 is not going to get their payouts from the pool. The image below shows
 how the centralised accounting service can stop rewarding shares.
 
-<img src='images/uploads/datum-pplns-accounting.excalidraw.png' width='50%' />
+<img src='images/uploads/datum-pplns-accounting.excalidraw.png' />
 
 This centralised share accounting remains a potential attack surface.
 
