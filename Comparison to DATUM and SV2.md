@@ -10,11 +10,11 @@ As Satoshi said:
 controlled networks like Napster, but pure P2P networks like Gnutella
 and Tor seem to be holding their own."
 
-|                       | DATUM / SV2                | Braidpool               | P2Poolv2                               |
-|:----------------------|:---------------------------|:------------------------|:---------------------------------------|
-| Share accounting      | Centralised                | Decentralised           | Decentralised                          |
-| Template construction | Can be decentralised       | Decentralised           | Decentralised                          |
-| Payout                | Custodial for small miners | Non custodial: Coinbase | Non custodial: Coinbase + atomic swaps |
+|                       | DATUM / SV2                | P2Poolv2                               |
+|:----------------------|:---------------------------|:---------------------------------------|
+| Share accounting      | Centralised                | Decentralised                          |
+| Template construction | Can be decentralised       | Decentralised                          |
+| Payout                | Custodial for small miners | Non custodial: Coinbase + atomic swaps |
 
 
 ## DATUM and SV2
@@ -59,26 +59,26 @@ P2Poolv2 avoids such controls from being exerted on the service.
 
 All pools built on top of SV2 and DATUM will retain this problem.
 
-## Braidpool
+<!-- ## Braidpool -->
 
-Braidpool is an ambitious design that addresses the scale limitations
-of the original p2pool by requiring a consistent mempool across mining
-nodes' bitcoin nodes. 
+<!-- Braidpool is an ambitious design that addresses the scale limitations -->
+<!-- of the original p2pool by requiring a consistent mempool across mining -->
+<!-- nodes' bitcoin nodes.  -->
 
-In contrast, in P2Poolv2 this part is taken care of on the p2pool's
-network using compact blocks for sharing block templates and
-broadcasting diffs of templates as they evolve. 
+<!-- In contrast, in P2Poolv2 this part is taken care of on the p2pool's -->
+<!-- network using compact blocks for sharing block templates and -->
+<!-- broadcasting diffs of templates as they evolve.  -->
 
-To provide a consistent mempool, Braidpool needs to run a fork of
-bitcoin to run a consistent mempool as well as a non-forked bitcoin to
-build blocktemplates and publish blocks.
+<!-- To provide a consistent mempool, Braidpool needs to run a fork of -->
+<!-- bitcoin to run a consistent mempool as well as a non-forked bitcoin to -->
+<!-- build blocktemplates and publish blocks. -->
 
-Braidpool's payout mechanism uses the coinbase payout approach just as
-P2Poolv2 does. The braidpool payout mechanism might evolve to use LN
-atomic swaps as we are doing in P2Poolv2 or there are other approaches
-under discussion too.
+<!-- Braidpool's payout mechanism uses the coinbase payout approach just as -->
+<!-- P2Poolv2 does. The braidpool payout mechanism might evolve to use LN -->
+<!-- atomic swaps as we are doing in P2Poolv2 or there are other approaches -->
+<!-- under discussion too. -->
 
-P2Poolv2 is taking the approach of shipping an early working MVP. The
-MVP will release simple sharechain and payout mechanisms, and only
-later improve on both the axis as miners and community demand or as
-bitcoin evolves.
+<!-- P2Poolv2 is taking the approach of shipping an early working MVP. The -->
+<!-- MVP will release simple sharechain and payout mechanisms, and only -->
+<!-- later improve on both the axis as miners and community demand or as -->
+<!-- bitcoin evolves. -->
