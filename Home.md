@@ -28,10 +28,6 @@ docker compose build will also build other containers for cpuminer and ckpool, w
  
 To run multiple local nodes for development and testing, see [[Multiple Development Nodes]].
 
-## Contents
-
-[[_TOC_]]
-
 ## Motivation
 
 Bitcoin mining pools are centralisation pressure in the bitcoin mining
@@ -84,3 +80,25 @@ The scripts that enable the atomic swap over LN are described
 [here](https://github.com/pool2win/p2pool-v2/blob/main/docs/atomic-swap/htlc_scripts.md).
 
 ---
+
+Follow the links to read more.
+
+[[Developer Setup Notes]]
+
+[[Plan]]
+
+[[P2Pool vs P2Poolv2]]
+
+[[System Design]]
+
+[[Share Broadcast and Storage]]
+
+[[Sharechain Design]]
+
+[[Multiple Development Nodes]]
+
+[[Presentations]]
+
+[[Comparison to DATUM and SV2]]
+
+[[Scale and P2P Network Size]]
