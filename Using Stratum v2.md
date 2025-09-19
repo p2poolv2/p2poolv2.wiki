@@ -35,7 +35,7 @@ able to run the entire P2Poolv2 stack on prem. These miners will
 depend on third parties to run P2poolv2 servers. We call this the
 remote setup, and shown in the image below.
 
-<img src='images/uploads/sv2/p2pool-remote.excalidraw.png' alt='P2Poolv2 Remote Node' width='75%'/>
+<img src='images/uploads/sv2/p2pool-remote-simple.excalidraw.png' alt='P2Poolv2 Remote Node' width='75%'/>
 
 Note that in the remote server, the miner can only be cheated by the
 remote node operator by refusing to broadcast the miner's shares to
@@ -69,7 +69,11 @@ communication channels as per Sv2 specifications.
 # Remote Setup
 
 In the remote setup, the Sv2 clients are running bitcoin node and a
-job declarator client, JDC. The JDC talks to the pool's JD server.
+job declarator client, JDC. The JDC talks to the pool's JD server as
+shown in the image below:
+
+<img src='images/uploads/sv2/p2pool-remote-with-sv2.excalidraw.png' alt='P2Poolv2 Remote Node' width='75%'/>
+
 
 The remote setup is useful in P2Poolv2 only if the miner doesn't want
 to run local services like bitcoin node. With the use of bitcoin
