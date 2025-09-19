@@ -28,14 +28,14 @@ bitcoin nodes, generate their own templates and the miner to p2pool
 node communication is limited to the LAN. We call this setup the local
 setup as shown in the image below
 
-<img src='images/uploads/sv2/p2pool-local.excalidraw.png' alt='P2Poolv2 Local Node' width='50%'/>
+<img src='images/uploads/sv2/p2pool-local.excalidraw.png' alt='P2Poolv2 Local Node' width='75%'/>
 
 The local setup is the ideal setup, however, some miners will not be
 able to run the entire P2Poolv2 stack on prem. These miners will
 depend on third parties to run P2poolv2 servers. We call this the
 remote setup, and shown in the image below.
 
-<img src='images/uploads/sv2/p2pool-remote.excalidraw.png' alt='P2Poolv2 Remote Node' width='50%'/>
+<img src='images/uploads/sv2/p2pool-remote.excalidraw.png' alt='P2Poolv2 Remote Node' width='75%'/>
 
 Note that in the remote server, the miner can only be cheated by the
 remote node operator by refusing to broadcast the miner's shares to
@@ -53,14 +53,14 @@ Sv2 will be helpful when the miner runs P2Poolv2 in cloud. We can
 achieve the same goals using nginx streaming proxies on the client and
 the server side. The network design is shown in the next image:
 
-<img src='images/uploads/sv2/p2pool-local-in-cloud.excalidraw' alt='P2Poolv2 Local Node in Cloud' width='50%'/>
+<img src='images/uploads/sv2/p2pool-local-in-cloud.excalidraw' alt='P2Poolv2 Local Node in Cloud' width='75%'/>
 
 The con with the above approach is that miners need to run an nginx
 proxy on prem. With Sv2 channels instead we can directly connect the
 ASIC machines to the pool over encrypted and compressed communication
 channels as shown in the next image.
 
-<img src='images/uploads/sv2/p2pool-loca-in-cloud-with-sv2.excalidraw.png' alt='P2Poolv2 Local Node in Cloud' width='50%'/> 
+<img src='images/uploads/sv2/p2pool-loca-in-cloud-with-sv2.excalidraw.png' alt='P2Poolv2 Local Node in Cloud' width='75%'/> 
 
 With the approach P2Poolv2 we avoid the pain point for the miner to
 run a local nginx proxy. The cost for us is to support the
