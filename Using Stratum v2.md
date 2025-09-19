@@ -81,10 +81,12 @@ to run local services like bitcoin node. With the use of bitcoin
 locally for Sv2, running p2poolv2 node is about the same effort as
 running JDC.
 
-There is extra bandwidth required for P2P communication. This comes
-down to three to four compact blocks about 20-30kB every thirty
-seconds, or about 32kbps, assuming four 30kB compact blocks every 30
-seconds.
+A detail to note is that there is an extra bandwidth cost when running
+P2Poolv2 communication. The extra comunication cost is about three to
+four compact blocks about 20-30kB every thirty seconds, or about
+32kbps, assuming four 30kB compact blocks every 30 seconds. We argue
+this bandwidth saving is not something that merits supporting JDC
+instead of P2Poolv2.
 
 # Conclusion
 
