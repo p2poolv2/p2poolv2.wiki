@@ -60,7 +60,7 @@ proxy on prem. With Sv2 channels instead we can directly connect the
 ASIC machines to the pool over encrypted and compressed communication
 channels as shown in the next image.
 
-<img src='images/uploads/sv2/p2pool-loca-in-cloud-with-sv2.excalidraw.png' alt='P2Poolv2 Local Node in Cloud' width='75%'/> 
+<img src='images/uploads/sv2/p2pool-local-in-cloud-with-sv2.excalidraw.png' alt='P2Poolv2 Local Node in Cloud' width='75%'/> 
 
 With the approach P2Poolv2 we avoid the pain point for the miner to
 run a local nginx proxy. The cost for us is to support the
