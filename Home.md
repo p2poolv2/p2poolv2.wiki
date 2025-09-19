@@ -99,6 +99,8 @@ Follow the links to read more.
 
 [[Presentations]]
 
-[[Comparison to DATUM and SV2]]
+[[Comparison with DATUM and SV2]]
+
+[[Using Stratum v2]]
 
 [[Scale and P2P Network Size]]
