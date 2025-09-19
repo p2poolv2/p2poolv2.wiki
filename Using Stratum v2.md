@@ -1,5 +1,18 @@
 # Introduction
 
+We consider where in P2Poolv2's design can we benefit from integrating
+Stratum v2 protocol components. We conclude that in the case where
+miners want to run their P2Poolv2 nodes in the cloud, there will be
+benefits to support the Stratum v2 communication channels. 
+
+Even though we will derive similar benefit from the miners running an
+nginx proxy on prem, there will be a cost for the miner to run an
+nginx proxy on prem. With Sv2, the encrypted channels are directly
+from the ASICs machines to the P2poolv2 node in the cloud.
+
+We describe the various network configurations next and explain how we
+reach the above conclusion.
+
 # Sv2 and P2Poolv2
 
 Stratum v2 offers two big improvements over Stratum v1:
