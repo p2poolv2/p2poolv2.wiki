@@ -1,9 +1,9 @@
 # Introduction
 
-We consider where in P2Poolv2's design can we benefit from integrating
-Stratum v2 protocol components. We conclude that in the case where
-miners want to run their P2Poolv2 nodes in the cloud, there will be
-benefits to support the Stratum v2 communication channels. 
+We consider how Stratum v2 components will be useful for
+P2Poolv2's. We conclude that in the case where miners want to run
+their P2Poolv2 nodes in the cloud, there will be benefits to support
+the Stratum v2 communication channels.
 
 Even though we will derive similar benefit from the miners running an
 nginx proxy on prem, there will be a cost for the miner to run an
