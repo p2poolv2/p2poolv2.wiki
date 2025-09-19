@@ -37,12 +37,13 @@ remote setup, and shown in the image below.
 
 <img src='images/uploads/sv2/p2pool-remote-simple.excalidraw.png' alt='P2Poolv2 Remote Node' width='75%'/>
 
-Note that in the remote server, the miner can only be cheated by the
-remote node operator by refusing to broadcast the miner's shares to
-the P2P network. Therefore, we should not directly encourage this
-setup, but we know in the past miners used this setup.
+Note that in the remote server, the miner can be cheated by the remote
+node operator by refusing to broadcast the miner's shares to the P2P
+network. Therefore, we should not directly encourage this setup, but
+we know in the past miners used this setup, and we want to consider
+this use case.
 
-We evaluate the use of Sv2 for the local and the remote setups.
+We evaluate the use of Sv2 for the local and the remote setups next.
 
 # Local Setup in Cloud
 
