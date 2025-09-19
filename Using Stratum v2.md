@@ -54,7 +54,7 @@ Sv2 will be helpful when the miner runs P2Poolv2 in cloud. We can
 achieve the same goals using nginx streaming proxies on the client and
 the server side. The network design is shown in the next image:
 
-<img src='images/uploads/sv2/p2pool-local-in-cloud.excalidraw' alt='P2Poolv2 Local Node in Cloud' width='75%'/>
+<img src='images/uploads/sv2/p2pool-local-in-cloud.excalidraw.png' alt='P2Poolv2 Local Node in Cloud' width='75%'/>
 
 The con with the above approach is that miners need to run an nginx
 proxy on prem. With Sv2 channels instead we can directly connect the
