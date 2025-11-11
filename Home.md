@@ -91,9 +91,11 @@ Follow the links to read more.
 
 [[System Design]]
 
-[[Share Broadcast and Storage]]
+[[Shares For Small Miners]]
 
 [[Sharechain Design]]
+
+[[Share Broadcast and Storage]]
 
 [[Multiple Development Nodes]]
 
