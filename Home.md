@@ -1,6 +1,6 @@
-
-The wiki captures the motivation for P2Poolv2, lays out the plan for
-building P2Poolv2 and finally presents the system design.
+Welcome to the P2Poolv2 wiki. See documentation below. Reach us on our
+chat at [Matrix](https://matrix.to/#/#p2poolv2:matrix.org). Visit our github project:
+[Reboot P2Pool](https://github.com/orgs/p2poolv2/projects/1).
 
 # Quick Start
 
@@ -83,26 +83,15 @@ The scripts that enable the atomic swap over LN are described
 
 Follow the links to read more.
 
-[[Developer Setup Notes]]
-
-[[P2Pool vs P2Poolv2]]
-
-[[System Design]]
-
-[[Shares For Small Miners]]
-
-[[Sharechain Design]]
-
-[[Share Broadcast and Storage]]
-
-[[Compact Blocks and Share Validation]]
-
-[[Multiple Development Nodes]]
-
-[[Presentations]]
-
-[[Comparison with DATUM and SV2]]
-
-[[Using Stratum v2]]
-
-[[Scale and P2P Network Size]]
+1. [[Developer Setup Notes]]
+1. [[P2Pool vs P2Poolv2]]
+1. [[System Design]]
+1. [[Shares For Small Miners]]
+1. [[Sharechain Design]]
+1. [[Share Broadcast and Storage]]
+1. [[Compact Blocks and Share Validation]]
+1. [[Multiple Development Nodes]]
+1. [[Presentations]]
+1. [[Comparison with DATUM and SV2]]
+1. [[Using Stratum v2]]
+1. [[Scale and P2P Network Size]]
