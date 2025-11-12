@@ -1,4 +1,4 @@
-## Share Chain 
+# Share Chain 
 
 The sharechain in P2Poolv2 is a blockchain of weak compact blocks
 mined by participating miners. We call these valid weak blocks the
@@ -17,7 +17,7 @@ are replicated across the p2p network, our approach to scale the
 sharechain with uncle blocks. We also present the amount of data that
 needs to be replicated as a function of the number of miners.
 
-## Shares
+# Shares
 
 Each share is a compact block and therefore will be around 30kB in
 size. We use compact blocks for shares to keep the bandwidth
@@ -40,7 +40,7 @@ each week.
 To keep these bandwidth and storage costs under check, we have to
 build p2poolv2 with compact blocks as the shares.
 
-## Replication and Scale
+# Replication and Scale
 
 Shares are replicated using the bitcoin p2p protocol with messages
 like GETHEADERS, GETDATA, etc. We choose to use the bitcoin protocol

@@ -2,7 +2,7 @@
 The wiki captures the motivation for P2Poolv2, lays out the plan for
 building P2Poolv2 and finally presents the system design.
 
-## Quick Start
+# Quick Start
 
 To run a node
 
@@ -28,7 +28,7 @@ docker compose build will also build other containers for cpuminer and ckpool, w
  
 To run multiple local nodes for development and testing, see [[Multiple Development Nodes]].
 
-## Motivation
+# Motivation
 
 Bitcoin mining pools are centralisation pressure in the bitcoin mining
 industry. We need an open source software stack that can be run by
@@ -40,7 +40,7 @@ and libraries like rust-bitcoin.
 
 At a very high level, P2Poolv2 does the following
 
-### Sharechain
+## Sharechain
 
 Builds a blockchain of mining shares, where all the shares produced by
 all miners are replicated at all the nodes. The accounting of work
@@ -53,7 +53,7 @@ blocks.
 
 <img src='images/uploads/uncles-chain.excalidraw.png' alt='Sharechain uncles' width='50%'/>
 
-### Sharechain Blocks
+## Sharechain Blocks
 
 Each share chain block contains a bitcoin block or enough data to
 build the bitcoin block it mined. Apart from pointing to the bitcoin
@@ -85,8 +85,6 @@ Follow the links to read more.
 
 [[Developer Setup Notes]]
 
-[[Plan]]
-
 [[P2Pool vs P2Poolv2]]
 
 [[System Design]]
@@ -96,6 +94,8 @@ Follow the links to read more.
 [[Sharechain Design]]
 
 [[Share Broadcast and Storage]]
+
+[[Compact Blocks and Share Validation]]
 
 [[Multiple Development Nodes]]
 

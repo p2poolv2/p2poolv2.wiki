@@ -1,4 +1,4 @@
-## Design Overview
+# Design Overview
 
 P2Poolv2 is designed to use FOSS components available and to provide
 components that can be used to build FOSS mining pools with various
@@ -25,7 +25,7 @@ The controller node has the following responsibilities.
 1. Communicate with other parties in the pool - other miners - to
    co-ordinate payouts.
 
-## Stratum Server
+# Stratum Server
 
 We have built a Stratum v1 server from scratch in Rust. The
 implementation allows us to receive shares from ASICs and directly
@@ -35,7 +35,7 @@ The stratum server is available as a rust crate this repository under
 [stratum
 directory](https://github.com/pool2win/p2pool-v2/tree/main/stratum).
 
-## Controller Node
+# Controller Node
 
 Next we have the controller node that has the responsibilities of 
 

@@ -1,4 +1,4 @@
-## P2Poolv2 - Whats New?
+# P2Poolv2 - Whats New?
 
 In comparison to P2Pool, our work with v2 is focussed on a few key
 goals:

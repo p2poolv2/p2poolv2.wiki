@@ -1,5 +1,3 @@
-## Shares
-
 In P2Pool, we need to send the blocktemplate and the work submitted by
 ASICs miners that meet the required difficulty set by the pool.
 
@@ -18,7 +16,7 @@ participants. If any of these conditions is not met, peers receiving
 the invalid share will ignore the share and potentially even
 disconnect from the misbehaving peer.
 
-## Shares
+# Shares
 
 A share is captured as a bitcoin compact block that meets the pool's
 network difficulty. Some shares will meet the bitcoin network
@@ -30,7 +28,7 @@ In other words - shares are weak compact blocks.
 We need to store these shares, but we also need to validate any shares
 received from peers.
 
-### Broadcast Shares as Compact Blocks
+## Broadcast Shares as Compact Blocks
 
 Each share found by a p2poolv2 node is broadcast using compact block
 protocol. We provide the same p2p protocol to disseminate compact
@@ -43,8 +41,6 @@ p2poolv2's p2p network. Each compact block is about 20-30kB and
 broadcast five shares in every ten second interval results in storage
 requirement of about (/ (* (* 5 (* 30 1024)) 8640) (* 1024 1024)) =
 1.26GB per day.
-
-#### Further Optimisations
 
 It is also relevant here that all the p2poolv2 nodes will be connected
 to each other over at most two hops. This information will be shared
@@ -59,7 +55,7 @@ a share across the the network. With a thousand nodes in the network
 least 50 connections per node and with a 1000 node network we get a
 diameter of about 2 hops.
 
-### Which Shares?
+# Which Shares?
 
 There are two levels at which we need to save shares. We plan to
 support remote p2pool nodes as the original p2pool evolved to support.
@@ -70,7 +66,7 @@ don't have the capacity to run a local p2pool node.
 
 We provide a two tiered share accounting and reporting system:
 
-#### Local View
+## Local View
 
 A node reports the hashrate of all the users and all the workers for
 all users. This is generally expected from all pools and some miners
@@ -93,7 +89,7 @@ the share on the P2Poolv2's sharechain - the sharechain is fully
 validated as the shares are all bitcoin blocks that can be validated
 to match p2poolv2's network difficulty.
 
-#### Global View
+## Global View
 
 A node also has a dashboard reporting the stats on the
 sharechain. These include

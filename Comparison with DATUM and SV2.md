@@ -1,4 +1,4 @@
-## Comparison
+# Comparison
 
 P2Poolv2's goal is to enable mining without the centralised control of
 a mining pool run by an organisation that can be targeted by
@@ -10,7 +10,7 @@ As Satoshi said:
 controlled networks like Napster, but pure P2P networks like Gnutella
 and Tor seem to be holding their own."
 
-## tl;dr
+# tl;dr
 
 Here's a quick table comparing DATUM and SV2 to P2poolv2.
 
@@ -21,7 +21,7 @@ Here's a quick table comparing DATUM and SV2 to P2poolv2.
 | Payout                | Custodial for small miners | Non custodial: Coinbase + atomic swaps |
 
 
-## DATUM and SV2
+# DATUM and SV2
 
 These are commendable efforts to enable hashers to build their block
 templates. However, both the systems leave the share accounting and
@@ -49,7 +49,7 @@ how the centralised accounting service can stop rewarding shares.
 
 This centralised share accounting remains a potential attack surface.
 
-### Running Centralised Services
+## Running Centralised Services
 
 Running a centralised service is not free of challenges. One needs
 investment to scale out and to protect the service. This usually leads
@@ -59,7 +59,7 @@ service.
 
 P2Poolv2 avoids such controls from being exerted on the service.
 
-### Derivatives
+## Derivatives
 
 All pools built on top of SV2 and DATUM will retain this problem.
 
