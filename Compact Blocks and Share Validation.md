@@ -7,10 +7,10 @@ transactions in a received share that they don't have.
 
 ## tl;dr
 
-We depend on the store of block templates at each nodes to serve any
+We use an existing store of block templates at each node to serve any
 getblktxn requests. We already have a store of block templates for
-stratum v1 implementation, so we don't need a new store to support
-getblktxn requests.
+stratum v1 implementation, and we augment this with any transactions
+requested using getblktxn.
 
 ## Using Block Template Transaction Pool
 
