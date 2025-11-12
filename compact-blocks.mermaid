@@ -1,0 +1,44 @@
+sequenceDiagram
+
+box Node A
+participant BA as bitcoin node
+participant PA as P2Poolv2 node
+end
+
+box Node B
+participant PB as P2Poolv2 node
+participant BB as bitcoin node
+end
+
+box Node C
+participant PC as P2Poolv2 node
+participant BC as bitcoin node
+end
+
+PA ->> BA: GetBlockTemplate
+BA ->> PA: Block template
+PA ->> PA: Add template txns to txn pool
+
+PA -->> PB: Send new share (cmpctblk)
+activate PB
+PB ->> PB: Query txn pool
+PB ->> PB: Build list of missing txns
+loop For each missing Txn
+    PB -->>+ PA: Get Missing Txn (getblktxn)
+    PA ->> PA: Query txn pool
+    PA -->>- PB: Missing Txn (blktxn)
+    PB ->> PB: Add to txn pool
+end
+    alt Difficulty > bitcoin difficulty
+	PB ->> BB: GetBlockTemplate (proposal)
+	BB ->> PB: Validation result
+    else Difficulty > pool difficulty
+	PB ->> BB: submitblock
+	BB ->> PB: Submit result
+    end
+    PB ->> PC: Forward received share
+    deactivate PB
+    loop Every 30 minutes
+	PA ->> PA: Prune txn pool
+	PB ->> PB: Prune txn pool
+    end
