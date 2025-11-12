@@ -1,16 +1,21 @@
 # Rebuilding Blocks From Received Compact Block Shares
 
 P2Poolv2 broadcasts shares as Compact Blocks. We need to provide a way
-for receiving peers to construct a block from a received compact
-block. That is, we need a way for receiving peers to request
-transactions in a received share that they don't have.
+for receiving peers to construct a block from a received share in the
+shape of a compact block. That is, we need a way for receiving peers
+to request transactions in a received share that they don't have but
+are included in the compact block share.
+
+We also want to provide this at the P2Poolv2 peer to peer network to
+get the guarantees we need.
 
 ## tl;dr
 
 We use an existing store of block templates at each node to serve any
 getblktxn requests. We already have a store of block templates for
 stratum v1 implementation, and we augment this with any transactions
-requested using getblktxn.
+requested using getblktxn. We add an index from the bitcoin blockhash
+into this block template store to fetch transactions.
 
 ## Using Block Template Transaction Pool
 
@@ -24,8 +29,20 @@ the fact that these templates are stored for a long enough period and
 missing transactions requested by their peers can be served from this
 store.
 
-The sequence diagram below shows the interaction, where P2Poolv2 nodes
-interact to build blocks from compact blocks.
+When a stratum submission is found, P2Poolv2 builds a block from the
+block template, the stratum share and other details in the stratum
+session. We take the blockhash of this block and index into the block
+template. Another solution will be to store these blocks as well,
+however, we already need to store the block template for the stratum
+implementation, and reusing this will be more space optimal. We need
+to add an index from the blockhash to the blocktemplate that it
+corresponds to.
+
+## Message Flow
+
+The sequence diagram below shows how P2Poolv2 nodes interact with each
+other and maintain the block template store to provide a compact block
+implementation.
 
 The diagram uses the notion of a "txn pool" to capture the set of
 transactions available from the block templates the nodes received
@@ -56,29 +73,26 @@ PA ->> BA: GetBlockTemplate
 BA ->> PA: Block template
 PA ->> PA: Add template txns to txn pool
 
+Note over PA: New Share Found
+PA -->> PA: Add index for blockhash to template
 PA -->> PB: Send new share (cmpctblk)
 activate PB
 PB ->> PB: Query txn pool
 PB ->> PB: Build list of missing txns
-loop For each missing Txn
-    PB -->>+ PA: Get Missing Txn (getblktxn)
-    PA ->> PA: Query txn pool
-    PA -->>- PB: Missing Txn (blktxn)
-    PB ->> PB: Add to txn pool
+
+PB -->>+ PA: Get Missing Txns (getblktxn)
+PA ->> PA: Query txn pool
+PA -->>- PB: Missing Txn (blktxn)
+PB ->> PB: Add txns to txn pool for blockhash
+
+PB ->> BB: GetBlockTemplate (proposal) or submitblock
+BB ->> PB: Validation/Submission result
+PB ->> PC: Forward received share
+deactivate PB
+loop Every 30 minutes
+    PA ->> PA: Prune txn pool
+    PB ->> PB: Prune txn pool
 end
-    alt Difficulty > bitcoin difficulty
-	PB ->> BB: GetBlockTemplate (proposal)
-	BB ->> PB: Validation result
-    else Difficulty > pool difficulty
-	PB ->> BB: submitblock
-	BB ->> PB: Submit result
-    end
-    PB ->> PC: Forward received share
-    deactivate PB
-    loop Every 30 minutes
-	PA ->> PA: Prune txn pool
-	PB ->> PB: Prune txn pool
-    end
 ```
 
 ## Storage Requirements
