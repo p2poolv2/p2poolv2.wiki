@@ -13,9 +13,9 @@ The tool also has to provide a user interface to execute trade.
 
 ## Wireframes
 
-We use [Pencil](https://github.com/evolus/pencil) to build the
+We use [[Pencil|https://github.com/evolus/pencil]] to build the
 wireframes. You can download the pencil file as
-[bitcoin-tui.epgz][./wireframes/bitcoin-tui.epgz].
+[[bitcoin-tui.epgz|./wireframes/bitcoin-tui.epgz]].
 
-There are also html exported file in the [wireframes][./wireframes/]
+There are also html exported file in the [[wireframes|./wireframes/index.html]]
 directory with links between screens.
