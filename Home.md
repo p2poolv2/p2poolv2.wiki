@@ -11,6 +11,7 @@ Follow the links to read the docs:
 1. [[System Design]]
 1. [[Shares For Small Miners]]
 1. [[Sharechain Design]]
+   1. [[Validate Confirm and Connect Shares]]
 1. [[Share Broadcast and Storage]]
 1. [[Compact Blocks and Share Validation]]
 1. [[Multiple Development Nodes]]
@@ -18,6 +19,7 @@ Follow the links to read the docs:
 1. [[Comparison with DATUM and SV2]]
 1. [[Using Stratum v2]]
 1. [[Scale and P2P Network Size]]
+1. [[P2Poolv2 Mining TUI]]
 
 ---
 
