@@ -1,0 +1,20 @@
+digraph G {
+    rankdir=BT
+
+    subgraph cluster_candidate {
+	a, b, d, e, x [style = "filled"]
+	label = "candidate";
+	a -> b [style = "bold"]
+	b -> c -> f
+	d -> g
+	b -> d -> e -> x [style = "bold"]
+    }
+
+    subgraph cluster_confirmed {
+	label = "confirmed";
+	node [style=filled];
+	l -> m -> n -> o -> p [style = "bold"]
+    }
+
+    n -> a [label = "a is the fork point", style = "dotted"]
+}
