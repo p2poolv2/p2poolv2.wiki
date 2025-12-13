@@ -35,13 +35,6 @@ protocol. We provide the same p2p protocol to disseminate compact
 blocks as used in bitcoind. Once mature p2poolv2's nodes should
 connect to and leverage [FIBER](https://bitcoinfibre.org/) as well.
 
-With upto three uncle blocks and main chain's block rate of 10
-seconds, we expect around four to five shares broadcast on the
-p2poolv2's p2p network. Each compact block is about 20-30kB and
-broadcast five shares in every ten second interval results in storage
-requirement of about (/ (* (* 5 (* 30 1024)) 8640) (* 1024 1024)) =
-1.26GB per day.
-
 It is also relevant here that all the p2poolv2 nodes will be connected
 to each other over at most two hops. This information will be shared
 by p2poolv2 node with the bitcoin nodes to improve connectivity even
@@ -53,7 +46,39 @@ In theory, an average of two hops is the latency required to broadcast
 a share across the the network. With a thousand nodes in the network
 (log 1000 2) ~= 10 connections per node. Our goal is to aim for at
 least 50 connections per node and with a 1000 node network we get a
-diameter of about 2 hops.
+diameter of about two hops.
+
+With a well connected graph where each node connects to 50 other
+nodes, and assuming two hop latency for a share, with each latency
+assumed to be 300ms, we get expected number of shares per 10s interval
+as 1.06 (see [[Expected Number of Shares]]). For the rest of this
+discussion we simply assuming one share per 10 second interval.
+
+Each compact block is about 20-30kB and broadcast one share in every
+ten second interval results in storage requirement of about (/ (* (*
+30 1024) 8640) (* 1024 1024 1024.0)) ~ 250 MB per day. We use as the
+average share rate.
+
+## Bandwidth Required
+
+We find the bandwidth required at a node when receiving one share
+every ten seconds. Each received share is gossiped to 50 other nodes,
+which results in a strong connections between nodes - and gives a high
+probabiliy of a strongly connected graph where each node has a path to
+each other node.
+
+### Bandwidth Requirement
+
+Each node receives one share every ten seconds and has to retrasmit
+them to all 50 peers.
+
+Incoming Bandwidth: (* 0.1 30) = 3 kB/s = 24 kbps
+
+Outgoing Bandwidth (50 peers): (* 0.1 30 50) = 150 kB/s = (/ (* 150.0 8) 1024) = 1.2 Mbps
+
+We should add a buffer of the compact block transaction requests with
+10% overhead to outgoing bandwidth and this gives us a peak bandwidth
+requirement of **1.5 Mbps for outgoing bandwidth**.
 
 # Which Shares?
 
