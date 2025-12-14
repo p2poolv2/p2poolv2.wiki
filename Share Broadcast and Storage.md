@@ -67,9 +67,9 @@ which results in a strong connections between nodes - and gives a high
 probabiliy of a strongly connected graph where each node has a path to
 each other node.
 
-### Bandwidth Requirement
+### Bandwidth Requirement and Latency Concerns
 
-Each node receives one share every ten seconds and has to retrasmit
+Each node receives one share every ten seconds and has to re-transmit
 them to all 50 peers.
 
 Incoming Bandwidth: (* 0.1 30) = 3 kB/s = 24 kbps
@@ -79,6 +79,31 @@ Outgoing Bandwidth (50 peers): (* 0.1 30 50) = 150 kB/s = (/ (* 150.0 8) 1024) =
 We should add a buffer of the compact block transaction requests with
 10% overhead to outgoing bandwidth and this gives us a peak bandwidth
 requirement of **1.5 Mbps for outgoing bandwidth**.
+
+However, these shares are not transmitted over a ten second period,
+but instead have to be sent out as soon as possible. So instead of
+bandwidth required, we work out the latency to transmit a share to 50
+peers at various upload bandwidths available.
+
+| Upload Bandwidth | Latency       | Latency       | Latency       |
+| (Mbps)           | one peer (ms) | 10 peers (ms) | 50 peers (ms) |
+|:-----------------|:--------------|---------------|---------------|
+| 10               | 24.6          | 246           | 1230          |
+| 100              | 2.4           | 24            | 123           |
+| 1000             | 0.25          | 2.5           | 12            |
+
+
+Seeing the high latency for smaller bandwidth nodes, we will
+dynamically adjust the number of peers in response to the latency of
+transmitting messages to peers. We will still maintain a minimum of 10
+peers at each node.
+
+We will not drop low bandwidth peers as it hurts the network
+connectivity, and we don't want nodes to get into the "chasing
+latency" game we saw in the original p2pool. Instead, we are using
+uncles so that even if a low latency peer finds a share on the
+previous block, it has improved chances of getting paid for the work
+when the block is later included as an uncle by a higher latency peer.
 
 # Which Shares?
 
