@@ -85,12 +85,11 @@ but instead have to be sent out as soon as possible. So instead of
 bandwidth required, we work out the latency to transmit a share to 50
 peers at various upload bandwidths available.
 
-| Upload Bandwidth | Latency       | Latency       | Latency       |
-| (Mbps)           | one peer (ms) | 10 peers (ms) | 50 peers (ms) |
-|:-----------------|:--------------|---------------|---------------|
-| 10               | 24.6          | 246           | 1230          |
-| 100              | 2.4           | 24            | 123           |
-| 1000             | 0.25          | 2.5           | 12            |
+| Upload Bandwidth (Mbps) | Latency (1 peer ms) | Latency (10 peer ms) | Latency (50 peers ms) |
+|:------------------------|:--------------------|----------------------|-----------------------|
+| 10                      | 24.6                | 246                  | 1230                  |
+| 100                     | 2.4                 | 24                   | 123                   |
+| 1000                    | 0.25                | 2.5                  | 12                    |
 
 
 Seeing the high latency for smaller bandwidth nodes, we will
