@@ -1,0 +1,129 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{hyperref}
+
+% TLA+ listing style
+\lstdefinestyle{tlaplus}{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  morekeywords={LET, IN, EXCEPT, UNCHANGED},
+  literate=
+    {/\\}{{$\land$}}2
+    {\\/}{{$\lor$}}2
+    {<<}{{$\langle$}}2
+    {>>}{{$\rangle$}}2,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+}
+
+\geometry{a4paper, margin=1in}
+
+\title{Share Chain For Bitcoin P2Poolv2 --- Case Study}
+\author{Kulpreet Singh\\
+  \texttt{kp@opdup.com}
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  This talk will present a TLA+ plus model that specifies the
+  behaviour of a blockchain confirmation and reorganisation system
+  used in P2Poolv2. The blockchain uses uncle blocks and builds on the
+  implementation approach taken in libbitcoin focuses on concurrent
+  block validation and organisation. To our knowledge this is the
+  first TLA+ specification for a blockchain focusing on block
+  confirmation and chain reorganisation. I will highlight how TLA+
+  helped identify errors in our approach and more importantly turn a
+  complex distributed system into an easier to understand system
+  specification that made the implement easier as well.
+\end{abstract}
+
+\section{Motivation}
+
+P2Poolv2 is a reboot of the original peer to peer mining pool for
+Bitcoin. The mining pool uses a blockchain where each block is a
+mining share. These shares are replicated at all peers on the network
+like a blockchain. The share chain follows the Nakamoto proof of work
+consensus to decide the tip of the chain. To reduce the the number of
+blocks that get orphaned due to propagation latency the chain uses
+uncle blocks that are in use in other production blockchains as
+well. P2Poolv2 implements the share chain in Rust.
+
+Implementing a blockchain from scratch with uncle blocks while
+supporting concurrent validation of blocks and then organising the
+blocks into a chain that respects the Nakamoto consensus is not a
+simple task. In fact, we tried implementing the system directly in
+Rust and made critical errors in the implementation. This was a
+classic case of diving into the weeds of an implementation without a
+clear picture of what is being built and validating the behaviour of
+the system is correctly understood and captured.
+
+With the above experience it was clear we will benefit from capturing
+a specification of the system behaviour we are trying to
+implement. This is where TLA+ came in. We spent time looking at how
+libbitcoin implements concurrent block validation and captured it
+using TLA+. Once the linear chain design of bitcoin as implemented by
+libbitcoin was captured, we extended it with uncle blocks.
+
+\section{Concrete Benefits of TLA+}
+
+Specifying the system behaviour using TLA+ the biggest advantage was
+how we could see that we don't need to separately capture the
+candidate and confirmed uncle blocks. This clarity has made the
+implementation easier to execute on.
+
+We want to highlight the simplicity with which we were able to specify
+how spending dependencies between blocks have to be considered when
+reorganising the chain of blocks. Before TLA+ a lot of words and
+example diagrams were needed to communicate the simple idea that we
+only confirm a candidate chain if spending dependencies are not
+violated. In the implementation we start the reorg and if spending
+dependencies are violated we rollback. TLA+ helps us see it as an
+artefact of the implementation and we can instead clearly capture the
+behaviour with the abstract condition below. If the condition is not
+satisfied, the candidate chain is not confirmed.
+
+\begin{lstlisting}[style=tlaplus]
+  ConfirmCandidateChain(p) ==
+  ...
+    /\ \A i \in 1..Len(candidates[p]) :
+        \A dep \in spend_dependencies[candidates[p][i]] :
+            GetCandidateHeight(p, dep) < GetCandidateHeight(p, candidates[p][i])
+  ...
+\end{lstlisting}
+
+Finally, adding temporal properties helped us track logical errors in
+our specification. The use of model checker to explore the entire
+state space was very helpful in finding logical errors. No amount of
+unit testing reaches the model checker's capabilities to explore the
+entire state space.
+
+\section{Talk Content}
+
+The talk will present the model used to system behaviour of a linear
+blockchain following the Nakamoto consensus. The model focuses on
+syncing blocks concurrently by running validation concurrently. We
+will focus on the benefit of this approach and the subtleties required
+to make this work correctly. These subtleties will be highlighted in
+the TLA+ model being presented. We then show how the linear chain is
+extended to capture uncle blocks and we highlight how TLA+ makes is
+the conceptual leap with only a few changes. This highlights the
+importance of focusing on the abstract model and getting into the
+details of the subsystem whose behaviour we need to specify.
+
+\section{Acknowledgement}
+
+The chain confirmation described for P2Poolv2 is based on the work
+done by Eric Voskuil for libbitcoin.
+
+\end{document}
