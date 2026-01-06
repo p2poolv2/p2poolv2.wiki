@@ -1,0 +1,21 @@
+digraph G {
+    label = <
+    <table border="0">
+    <tr><td align="left">Main chain a, p, q, l, m</td></tr>
+    <tr><td align="left">u is the uncle of q and m</td></tr>
+    <tr><td align="left">r refers u but it is a fork point</td></tr>
+    <tr><td align="left">m refers u, but is not rewarded for it, as q refered it first</td></tr>
+    </table>
+    >;
+    rankdir=BT
+	a, p, q, l, m [style="filled"]
+	u [style = "filled", fillcolor="yellow"];
+	r [color = "lightgray"]
+	a -> p -> q -> l
+	a -> u
+	u -> q [style = "dashed", color="blue"]
+	p -> r [color="lightgray"]
+	u -> r [style = "dashed", color="red"]
+	u -> m [style = "dashed", color="red"]
+	l -> m 
+}

@@ -10,6 +10,7 @@ Follow the links to read the docs:
 1. [[P2Pool vs P2Poolv2]]
 1. [[System Design]]
 1. [[Shares For Small Miners]]
+1. [[Uncle Blocks]]
 1. [[Sharechain Design]]
    1. [[Validate Confirm and Connect Shares]]
 1. [[Share Broadcast and Storage]]

@@ -1,0 +1,19 @@
+digraph G {
+    label = <
+    <table border="0">
+    <tr><td align="left">Reorg on to a, u, v, w, x</td></tr>
+    </table>
+    >;
+    rankdir=BT
+    a, u, v, w, x [style="filled"]
+    p, q, l, m [color="lightgray"]
+    a -> u -> v -> w -> x
+    u [style = "filled", fillcolor="yellow"];
+    r [color = "lightgray"]
+    a -> p -> q -> l [color="lightgray"]
+    u -> q [style = "dashed", color="lightgray"]
+    p -> r [color="lightgray"]
+    u -> r [style = "dashed", color="lightgray"]
+    u -> m [style = "dashed", color="lightgray"]
+    l -> m  [color="lightgray"]
+}
