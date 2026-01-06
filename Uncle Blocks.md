@@ -23,7 +23,7 @@ the main chain.
 
 In the image below, `u` is an uncle block. It is referenced by
 `q`. `r` is a fork point as its parent is `p`, but it still refers to
-uncle `u`. `l` can not refer to `u` as l`s parent `q` refers to `u`
+uncle `u`. `l` can not refer to `u` as `l`s parent `q` refers to `u`
 already.
 
 <img src='uncles.png' alt='P2Poolv2 Uncle Blocks'/>
