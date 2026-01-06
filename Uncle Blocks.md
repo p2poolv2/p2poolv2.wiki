@@ -49,7 +49,24 @@ traversing the DAG of shares**.
 
 ## Difficulty Adjustment and Uncle Blocks
 
-The cumulative chain work for the tip includes the work done for the
-uncle blocks. For difficulty adjustment this means when look at the
-cumulative difficulty of the chain, we include the difficulty of the
-uncle blocks as we traverse the DAG.
+Each block in the DAG tracks the cumulative work done up to that
+block, we call it `chain work` in the code base.
+
+Each block's chain work includes the work done by the uncles it refers
+to. Therefore, we pay for the work done in the uncles and we track the
+work done as the chain work too.
+
+For difficulty adjustment this means when look at the cumulative
+difficulty of the chain. So the total difficulty up to a block
+includes the sum of work done along the main chain and all the uncle
+blocks referenced from the main chain blocks.
+
+## Transactions
+
+Transactions in the uncle blocks are not confirmed. So spends in uncle
+blocks are not considered valid. Also, any outputs created in uncle
+blocks are not spendable.
+
+However, since we reward uncle blocks for the work, the coinbases of
+the uncle blocks are spendable. No other outputs generated in uncle
+block are spendable.
