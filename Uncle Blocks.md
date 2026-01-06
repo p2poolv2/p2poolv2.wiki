@@ -1,8 +1,11 @@
-# Uncle Blocks
+An uncle block is a block that failed the race to be the top of the
+main chain. Miners instead refer to the uncle blocks and are rewarded
+for doing so. This incentive makes the DAG of share blocks stronger as
+a block that loses the race to be the tip still gets rewarded for the
+work done.
 
-**A block can be referenced by multiple blocks as uncle blocks.** This
-can happen naturally as shares are mined concurrently at different
-miners.
+A block can be referenced by multiple blocks as uncle blocks. This can
+happen naturally as shares are mined concurrently at different miners.
 
 If we reject the shares that refer to a block that has already been
 included as an uncle or don't give the uncle referral bonus, then
@@ -16,15 +19,37 @@ Here are the rules for referencing uncle blocks:
 the main chain.
 2. Uncles can be referenced up to maximum of three depth from the tip.
 3. Uncle blocks are not on the main chain.
+4. A block can't refer to an uncle or an ancestor.
 
-In the image below, `u` is an uncle block. It is referenced by `q` and
-`m`. `r` is a fork point as its parent is `p`, but it still refers to
-uncle `u`.
+In the image below, `u` is an uncle block. It is referenced by
+`q`. `r` is a fork point as its parent is `p`, but it still refers to
+uncle `u`. `l` can not refer to `u` as l`s parent `q` refers to `u`
+already.
 
 <img src='uncles.png' alt='P2Poolv2 Uncle Blocks'/>
 
 In the case of a fork, built on top of `u` all the uncle relationships
 on the older main chain are no longer taken into account for payout
-distribution. This is show inn in the image below.
+distribution. This is shown in the image below.
 
-<img src='uncles-fork.png' alt='P2Poolv2 Uncle Blocks'/>
+<img src='uncles-fork.png' alt='P2Poolv2 Uncle Blocks With Fork'/>
+
+## PPLNS Rewards
+
+All shares that include uncle blocks receive an bonus for doing
+so. The incentive is that all shares will maximally include uncles,
+making the DAG stronger.
+
+**Uncle blocks are included in the PPLNS accounting with a 90%
+weight**. That is uncle blocks are discounted by 10%.
+
+When collecting shares for PPLNS accounting, we include the uncle
+blocks and **include the entire weight of the uncle blocks while
+traversing the DAG of shares**.
+
+## Difficulty Adjustment and Uncle Blocks
+
+The cumulative chain work for the tip includes the work done for the
+uncle blocks. For difficulty adjustment this means when look at the
+cumulative difficulty of the chain, we include the difficulty of the
+uncle blocks as we traverse the DAG.
