@@ -22,6 +22,7 @@ Follow the links to read the docs:
 1. [[Scale and P2P Network Size]]
 1. [[P2Poolv2 Mining TUI]]
 1. [[TLA+ Specifications]]
+1. [[Payouts PPLNS With Decay]]
 
 ---
 
