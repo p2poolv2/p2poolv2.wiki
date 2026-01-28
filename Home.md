@@ -23,6 +23,7 @@ Follow the links to read the docs:
 1. [[P2Poolv2 Mining TUI]]
 1. [[TLA+ Specifications]]
 1. [[Payouts PPLNS With Decay]]
+1. [[Load Testing]]
 
 ---
 
