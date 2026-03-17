@@ -15,6 +15,7 @@ Follow the links to read the docs:
    1. [[Validate Confirm and Connect Shares]]
 1. [[Share Broadcast and Storage]]
 1. [[Compact Blocks and Share Validation]]
+1. [[Delta Encoding of Shares, Erlay and Compact Blocks]]
 1. [[Multiple Development Nodes]]
 1. [[Presentations]]
 1. [[Comparison with DATUM and SV2]]
