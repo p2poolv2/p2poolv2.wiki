@@ -25,6 +25,7 @@ Follow the links to read the docs:
 1. [[TLA+ Specifications]]
 1. [[Payouts PPLNS With Decay]]
 1. [[Load Testing]]
+1. [[Trading Shares For Bitcoin]]
 
 ---
 
@@ -38,9 +39,12 @@ To run a node
 just run
 ```
 
-The above will use the default config file `config.toml`. You need to be running a local bitcoin node that the p2pool node will talk to.
+The above will use the default config file `config.toml`. You need to
+be running a local bitcoin node that the p2pool node will talk to.
 
-We also support a local signet for testing and development purposes. There is a docker setup for a signet that p2pool can easily talk to.
+We also support a local signet for testing and development
+purposes. There is a docker setup for a signet that p2pool can easily
+talk to.
 
 To run bitcoin signet for testing/development:
 
