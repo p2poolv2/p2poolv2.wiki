@@ -28,13 +28,12 @@ ten seconds a node receives a share once and transmit to $log_2(n)$
 nodes, or about 11 shares every ten seconds.
 
 The bandwidth required at each node with full 4MB blocks is 
-(* (* (/ (* 11 4) 10.0) 8) 5) = 176 Mbps
+`(* (* (/ (* 11 4) 10.0) 8) 5) = 176 Mbps`
 
-**With compact blocks we need (* (/ (* (/ (* 11 30) 10.0) 8) 1024) 5) =
-1.28 Mbps.**
+**With compact blocks we need `(* (/ (* (/ (* 11 30) 10.0) 8) 1024) 5) = 1.28 Mbps`.**
 
 Apart from the bandwidth, the storage costs of five full blocks every
-10 seconds interval will be (* (/ (* 5 (* 4 8640)) 1024) 7) = 1.1 TB
+10 seconds interval will be `(* (/ (* 5 (* 4 8640)) 1024) 7) = 1.1 TB`
 each week.
 
 To keep these bandwidth and storage costs under check, we have to
