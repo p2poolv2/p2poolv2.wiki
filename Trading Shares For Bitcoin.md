@@ -94,8 +94,8 @@ enabling the trade of p2pool coinbase for BTC.
    day's worth of blocks. Given blocks are every 30s on P2Poolv2, we
    have to wait for 2880 blocks before the coinbases can be spent.
 2. PPLNS accounting window. After a certain depth, coinbases can no
-   longer be traded as the shares are then used to calculate the
-   payouts in the next bitcoin coinbase.
+   longer be traded as the shares are they are no longer used for
+   calculating payout distributions for the next bitcoin coinbase.
 
 Coinbase maturity is required just like in bitcoin, to avoid miners
 from selling their shares and then reorging the chain. We keep this
@@ -105,10 +105,10 @@ The accounting window is required as once PPLNS window moves past a
 depth, the share no longer is taken into account when deciding on the
 payout distribution for the block being mined.
 
-The figure below shows the trading window, assuming an eight bitcoin
-block window.
+The figure below shows the trading window, with 100 block maturity and
+two week long PPLNS window. The times are shown as bitcoin heights.
 
-<img src='images/uploads/trading-shares-window.png' alt='Trading Window' width='90%'/>
+<img src='images/uploads/trading-shares-window-includes-pplns-window.excalidraw.png' alt='Trading Window' width='90%'/>
 
 ## Conclusion
 
