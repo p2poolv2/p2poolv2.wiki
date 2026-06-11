@@ -1,5 +1,5 @@
 
-[P2Poolv2 Hashrate Market - BTC++ - Vienna - June 2026](./presentations/P2Poolv2 Hashrate Market - BTC++ - Vienna - 2026.pdf) 
+[P2Poolv2 Hashrate Market - BTC++ - Vienna - June 2026](./presentations/P2Poolv2 Hashrate Market - btcplusplus - Vienna - 2026.pdf) 
 
 [December 2025, Johnny Santos](./presentations/johnny-santos-p2poolv2.pdf)
 
