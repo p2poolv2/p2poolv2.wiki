@@ -145,7 +145,7 @@ Here are the rules to for pruning the chain:
    2. Validate only the outputs within the PPLNS depth. Their prevouts
       will be available, even though they will not be validated.
 
-<img src='images/uploads/pruning-output-chains.excalidraw.png'  alt='Pruning and Ouput Chains' width='50%'/>
+[[images/uploads/pruning-output-chains.excalidraw.png]]
 
 [[./images/uploads/pruning-output-chains.excalidraw.png]]
 
