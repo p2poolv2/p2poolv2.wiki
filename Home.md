@@ -14,6 +14,7 @@ Follow the links to read the docs:
 1. [[Sharechain Design]]
    1. [[Validate Confirm and Connect Shares]]
    1. [[Pruning]]
+1. [[Payout mechanism - Trading Shares For Bitcoin]]
 1. [[Share Broadcast and Storage]]
 1. [[Compact Blocks and Share Validation]]
 1. [[Delta Encoding of Shares, Erlay and Compact Blocks]]
@@ -26,7 +27,6 @@ Follow the links to read the docs:
 1. [[TLA+ Specifications]]
 1. [[Payouts PPLNS With Decay]]
 1. [[Load Testing]]
-1. [[Trading Shares For Bitcoin]]
 
 ---
 
