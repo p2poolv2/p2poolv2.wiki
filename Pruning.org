@@ -7,50 +7,57 @@ The TLA+ spec for pruning described here can be found on the [[TLA+ Specificatio
 * Syncing
 
 Currently the sync requires block validation connects all blocks from
-genesis. We need to change this so that we only pull the latest two
-weeks worth of blocks from all the peers, without requiring a
-consensus on blockhash to sync from.
+genesis. We need to change this so that we only pull the latest blocks
+from all the peers to validate blocks in the PPLNS window.
 
 We need to make a few changes to our current sync implementation to
 enable this
 
 1. When responding to a handshake message, a peer will respond with
    lowest height available and the blockhash at the lowest height.
+   1. this lowest height will be 2 x the PPLNS window. See Pruning
+      section below on why this is the case.
 2. Once a handshake response is received a new node will send
    getheader message with locator as the lowest height header.
 3. In response to getheaders, a peer will return shareheaders starting
    from the lowest height header, up to it's latest tip.
 4. On receiving shareheaders, a peer will
    1. validate the share header chain
-      1. during header validation, if a header is the known lowest
+      1. During header validation, if a header is the known lowest
          height header or an uncle referenced by the lowest height, we
          skip the validation of that header.
 	 1. PoW (minimum difficulty) is always checked
 	 2. ASERT is skipped for header[0] and its uncles as we don't
             have the parent context
-	 3. ASERT is validated for header[1] onward using header[0]'s
+	 3. ASERT is validated for header[1] onwards using header[0]'s
             time/height
-      2. verify the total work in the received chain is above a certain
+      2. Verify the total work in the received chain is above a certain
 	 threshold
-	 1. The chain work should add up to a linear two week chain with
-            minimum ASERT
+	 1. The chain work should add up to a linear 2 x the PPLNS
+            window with minimum ASERT
 	 2. If there is a common header in its local confirmed chain and
             the received chain, we connect the received chain to existing
             chain at the common header
 	 3. If there is no common header between the local and the
-            received chain and the new chain has more cummulative work
+            received chain and the new chain has more cumulative work
             than the local chain, the local chain will be reorged out by
             the new chain which will remain disconnected from the local
             chain and the local genesis.
-5. If different peers respond with different min heights, validate the
-   chain and get header as normal, then use the chain with most
+5. Transaction validation
+   1. Blocks in the first PPLNS window length are only PoW
+      validated. The transactions are not validated. See Pruning
+      section for why this is the case.
+   2. Blocks in the second PPLNS window length are fully
+      validated.
+6. If different peers respond with different min heights, validate the
+   chain and get headers as normal, then use the chain with most
    work. This happens naturally right now. So try and get the chain
    each peer advertised from the peer. Blockfetcher will try to get
    blocks from other peers.
    1. We will need to track the heights advertised by peer as what
       they have, and send the block fetch request to the peer that has
       advertised the height.
-6. Block validation requires full ASERT validation
+7. Block validation requires full ASERT validation
    1. For minimum height block or uncles referenced by the minimum
       height block, we might not have the parent blocks to run ASERT
       validation. So for the minimum height block and its uncles, skip
@@ -68,8 +75,8 @@ Data is pruned every hour, so we round to the latest 360 height we
 have crossed. Every 360 blocks, we delete blocks below
 confirmed_tip - 120960. However, we keep an extra buffer of a day's
 data to allow for delays in a node trying to sync from us. So we
-essentially delete data below (confirmed_tip - 120960 - 8640) every
-360 blocks.
+essentially delete data below (confirmed_tip - Prune Depth - 8640)
+every 360 blocks.
 
 The above extra buffer makes sure we have uncle data required, and
 keeps a buffer in case it takes a new node time to sync from a peer,
@@ -77,12 +84,17 @@ the peer has the block data available. If we can't find the block data
 from a peer, we should disconnect from a peer and look for other
 peers. This should be clearly logged.
 
+** RocksDB Tombstones
+
 We need to delete from rocksdb in a way that doesn't create too many
 tomb stones, so we have to use range deletes. We collect all data that
 needs to be deleted atomically. We start by looking up blockhashes in
 the height range, then we collect all the blockhashes we need to
 delete and then delete the blocks and the data referenced from the
 blocks.
+
+Once the blockhashes are collected, we use range deletions to avoid
+too many tombstones.
 
 ** Pruning Task
 
