@@ -1,4 +1,4 @@
-# Specifications Using TlA+
+# Specifications Using TLA+
 
 P2Poolv2 is a concurrent distributed systems and some protocols need
 to be thought out thoroughly before we can be sure they are
