@@ -1,0 +1,167 @@
+We want to prune the chain for two weeks of shares.
+
+Changes are required for sync and we need to add pruning support.
+
+* Syncing
+
+Currently the sync requires block validation connects all blocks from
+genesis. We need to change this so that we only pull the latest two
+weeks worth of blocks from all the peers, without requiring a
+consensus on blockhash to sync from.
+
+We need to make a few changes to our current sync implementation to
+enable this
+
+1. When responding to a handshake message, a peer will respond with
+   lowest height available and the blockhash at the lowest height.
+2. Once a handshake response is received a new node will send
+   getheader message with locator as the lowest height header.
+3. In response to getheaders, a peer will return shareheaders starting
+   from the lowest height header, up to it's latest tip.
+4. On receiving shareheaders, a peer will
+   1. validate the share header chain
+      1. during header validation, if a header is the known lowest
+         height header or an uncle referenced by the lowest height, we
+         skip the validation of that header.
+	 1. PoW (minimum difficulty) is always checked
+	 2. ASERT is skipped for header[0] and its uncles as we don't
+            have the parent context
+	 3. ASERT is validated for header[1] onward using header[0]'s
+            time/height
+      2. verify the total work in the received chain is above a certain
+	 threshold
+	 1. The chain work should add up to a linear two week chain with
+            minimum ASERT
+	 2. If there is a common header in its local confirmed chain and
+            the received chain, we connect the received chain to existing
+            chain at the common header
+	 3. If there is no common header between the local and the
+            received chain and the new chain has more cummulative work
+            than the local chain, the local chain will be reorged out by
+            the new chain which will remain disconnected from the local
+            chain and the local genesis.
+5. If different peers respond with different min heights, validate the
+   chain and get header as normal, then use the chain with most
+   work. This happens naturally right now. So try and get the chain
+   each peer advertised from the peer. Blockfetcher will try to get
+   blocks from other peers.
+   1. We will need to track the heights advertised by peer as what
+      they have, and send the block fetch request to the peer that has
+      advertised the height.
+6. Block validation requires full ASERT validation
+   1. For minimum height block or uncles referenced by the minimum
+      height block, we might not have the parent blocks to run ASERT
+      validation. So for the minimum height block and its uncles, skip
+      ASERT validation when validation blocks.
+
+* Pruning
+
+During pruning we delete all data that refers to blocks before the
+prune height.
+
+- One days blocks at 10s interval = (* 24 60 6) = 8640
+- Blocks in one hour = (* 60 6) = 360.
+
+Data is pruned every hour, so we round to the latest 360 height we
+have crossed. Every 360 blocks, we delete blocks below
+confirmed_tip - 120960. However, we keep an extra buffer of a day's
+data to allow for delays in a node trying to sync from us. So we
+essentially delete data below (confirmed_tip - 120960 - 8640) every
+360 blocks.
+
+The above extra buffer makes sure we have uncle data required, and
+keeps a buffer in case it takes a new node time to sync from a peer,
+the peer has the block data available. If we can't find the block data
+from a peer, we should disconnect from a peer and look for other
+peers. This should be clearly logged.
+
+We need to delete from rocksdb in a way that doesn't create too many
+tomb stones, so we have to use range deletes. We collect all data that
+needs to be deleted atomically. We start by looking up blockhashes in
+the height range, then we collect all the blockhashes we need to
+delete and then delete the blocks and the data referenced from the
+blocks.
+
+** Pruning Task
+
+Start a pruning task that checks height and checks if we have cleaned
+up data required from that height. If not we prune the data. We check
+if we have crossed a new block height modulo 360 since the last run.
+
+We should log the pruning progress so user can see what the node is
+doing from the logs.
+
+The prune task should run once initial sync is finished, i.e. the
+chain is_current.
+
+On node startup, we should check if we have data older than a prune
+point and then prune the data from there.
+
+We should add a cli command to manually prune the database as
+well. This runs the same function as the one on startup, but allows us
+to run the prune task without running a full node. We can use this cli
+command to shrink a store that has a lot of data from past runs.
+
+** Pruning Outputs
+
+Outputs are unspendable once they are more than two weeks old. So we
+can delete them. Once an output is deleted by definition it can't be
+spent. Also other outputs that spend the deleted outputs are invalid
+now and can't be used for pplns accounting or spent further. Problem
+is now we have txs referencing outputs that are deleted (or non
+existent), this will result in failure to validate txs with missing
+prevouts and thus invalid blocks.
+
+The solution to allow outputs to be spent only if the coinbase root of
+the output chain is within the Prune Depth.
+
+The above means that the pruned chain is as long as 2x the PPLNS
+Depth.
+
+*** Performance implications
+
+With our current aim to keep PPLNS Depth at 2 weeks, it means we
+retain and sync a month's amount of blocks, which is close to 240,000
+blocks. This directly leads to a stronger chain as a larger amount of
+blocks are always validated for correct PoW. However, means we do need
+to further optimise our sync implementation to enable smaller time to
+sync the chain of 240,000 blocks.
+
+*** Pruning Rule
+
+Here are the rules to for pruning the chain:
+
+1. Define Prune Depth as the number of blocks from the chain tip that
+   must be retained by each node. Any block data deeper than then
+   Prune Depth will be deleted.
+2. An output whose root coinbase is deeper than the PPLNS Depth can
+   not be spent. Blocks containing such transactions are rejected as
+   invalid.
+3. During validation
+   1. Do not validate the block outputs that are in the Prune Depth minus
+      PPLNS Depth range.
+   2. Validate only the outputs within the PPLNS depth. Their prevouts
+      will be available, even though they will not be validated.
+
+[[./images/uploads/pruning-output-chains.excalidraw.png]]
+
+** MTP Validation
+
+We have to skip MTP validation for the first 11 blocks served by a
+peer. It is possible that early blocks in the chain served by a peer
+passed MTP validation because the now deleted blocks had a certain
+combination of timestamps. We retain the data for 1 day more than the
+Prune Depth, this will allow the MTP and ASERT validations to pass.
+
+** Compaction
+
+We delete an hour's worth of data at a time, so we should let rocksdb
+background compaction take care compaction.
+
+There will be times when a node is restarted after being offline for a
+while. We should run a compaction check at startup time and compact db
+before starting to sync. Here we can manually compact as we want to
+make sure if we delete a lot of data, we have compacted the store
+before trying to get to normal operations. We should log this so user
+knows what is happening. This manual compaction is also used from the
+cli command that uses the same function as the initial compaction.
