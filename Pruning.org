@@ -2,6 +2,8 @@ We want to prune the chain for two weeks of shares.
 
 Changes are required for sync and we need to add pruning support.
 
+The TLA+ spec for pruning described here can be found on the [[TLA+ Specifications]] page.
+
 * Syncing
 
 Currently the sync requires block validation connects all blocks from
