@@ -13,6 +13,7 @@ Follow the links to read the docs:
 1. [[Uncle Blocks]]
 1. [[Sharechain Design]]
    1. [[Validate Confirm and Connect Shares]]
+   1. [[Pruning]]
 1. [[Share Broadcast and Storage]]
 1. [[Compact Blocks and Share Validation]]
 1. [[Delta Encoding of Shares, Erlay and Compact Blocks]]
