@@ -12,7 +12,7 @@ Follow the links to read the docs:
 1. [[Shares For Small Miners]]
 1. [[Uncle Blocks]]
 1. [[Sharechain Design]]
-   1. [[Validate Confirm and Connect Shares]]
+   1. [[Sharechain Blocks and Validation]]
    1. [[Pruning]]
 1. [[Payout mechanism - Trading Shares For Bitcoin]]
 1. [[Share Broadcast and Storage]]
