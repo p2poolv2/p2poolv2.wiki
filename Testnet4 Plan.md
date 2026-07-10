@@ -130,6 +130,9 @@ Step 2 delivers:
 
 ## Total Expense
 
+All cost estimates use the Braiins hashrate marketplace price of
+$31,182.10 per EH/s/day ($0.031182 per TH/s/day) as of July 2026.
+
 | Item                                     | Cost         |
 |------------------------------------------|--------------|
 | Step 1: 100 TH/s rental, 4 weeks        | ~$87         |
