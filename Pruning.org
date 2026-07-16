@@ -178,7 +178,7 @@ As confirmed chain is pruned, so is the candidate chain. When peers
 sync, they will build the same candidate chain with the same minimum
 ASERT work accumulated check as above.
 
-* Conflicing Chains
+* Conflicting Chains
 
 If a malicious peers sends a badly formed shareheaders response with a
 bad chain that lies about the height, the chain will be rejected as
