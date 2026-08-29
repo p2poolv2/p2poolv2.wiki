@@ -60,7 +60,7 @@ implementations or the various frontends used to configure miners.
 The disadvantage is that miner's can't just a community/public pool
 node to start mining.
 
-## Decision
+### Decision
 
 1. Use the password field with `p2p=<address>` format to parse the p2p
    mining address. Have it as the first field, so if miner firmware
@@ -75,3 +75,34 @@ node to start mining.
    password fields in their miner stratum frontends.
 
 
+## Address Prefix and Support
+
+A share chain address identifies the owner of a share coinbase
+output. It is deliberately not a bitcoin address: shares are traded
+for bitcoin UTXOs, so the identity that owns a share and the identity
+that receives a bitcoin payout must be impossible to confuse for one
+another.
+
+The encoding is bech32m (BIP350) over a witness version followed by a 32
+byte taproot output key, under a P2Poolv2 specific human readable part:
+
+| Network  | HRP       |
+|----------|-----------|
+| Mainnet  | `p2pool`  |
+| Testnet4 | `tp2pool` |
+| Signet   | `sp2pool` |
+| Regtest  | `rp2pool` |
+
+Only witness version 1 (P2TR) is accepted. Everything earlier, P2WPKH
+and P2WSH included, is rejected outright.
+
+Wider support can be soft forked in later: the version travels in the
+encoding, so accepting a new one is a format extension rather than a
+redesign. It is a consensus change because `miner_address` is
+committed in `ShareHeader`.
+
+Because only witness version 1 is accepted, the data part is exactly
+what BIP350 prescribes for a segwit v1 address. **The HRP is the only
+thing separating a share address from a bitcoin taproot address**, and
+that is enough: the checksum covers the HRP, so neither string can be
+reinterpreted as the other.
