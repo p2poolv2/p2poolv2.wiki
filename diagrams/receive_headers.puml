@@ -1,0 +1,34 @@
+@startuml
+swarm ->> p2p_message_handlers: Headers received
+p2p_message_handlers ->> receivers: handle_response
+note right
+Headers are received in response to GetHeaders request
+end note
+receivers ->> share_headers: handle_share_headers
+alt Full buffer received
+	share_headers <-> share_headers: validate_header_chain
+	note right
+	validate dag connectivity
+	validate pool difficilty (all headers meet required ASERT difficilty)
+	validate cummulative work > min cummulative chain work (reject spam chain from peer)
+	validate uncles available
+	end note
+	alt Validation Success
+	loop header in received headers
+	share_headers <-> chain_store: organise_header
+	end
+	else Validation Recoverable Error
+	share_headers -> swarm: GetShareHeaders
+	end
+	share_headers -> swarm: GetShareHeaders
+else Partial buffer received (all headers receieved)
+	share_headers <-> chain_store: get_candidate_blocks_missing_data
+	share_headers -> block_fetcher: fetch_blocks
+	note right
+	Manages back log and list of pending blocks.
+	Fetched blocks in parallel using GetData
+	end note
+end
+
+block_fetcher -> swarm: GetData
+@enduml
