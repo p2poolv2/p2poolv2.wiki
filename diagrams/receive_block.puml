@@ -1,0 +1,198 @@
+@startuml
+
+title ShareBlock receive path (red = corrections)
+
+swarm ->> p2p_message_handlers: ShareBlock request
+
+note right
+	Unsolicited block during steady operations
+end note
+
+swarm ->> p2p_message_handlers: ShareBlock response
+note right
+	Blocks requested during sync
+end note
+
+alt Unsolicited block / libp2p request
+
+	p2p_message_handlers <-> receivers: handle_request
+
+	note right #FFAAAA
+		Only this path passes through the Tower layers:
+		per-peer RateLimitLayer, 100 req/s default.
+		handle_response deliberately skips them.
+	end note
+
+	receivers <-> share_blocks: handle_share_block
+
+else Block requested / libp2p response
+
+	p2p_message_handlers <-> receivers: handle_response
+	receivers -> share_blocks: handle_share_block
+
+end
+
+note over share_blocks #FFAAAA
+	Both paths converge on the same handle_share_block.
+	Everything below runs for both.
+end note
+
+share_blocks -> block_fetcher: Mark block request completed
+
+note right #FFAAAA
+	Unconditional, before any branch, so a
+	dead in-flight request is always cleared.
+end note
+
+alt Existing Block
+
+	group Unconfirmed
+	share_blocks -> validation_worker: validate_block
+	activate validation_worker
+
+	validation_worker <-[#red]-> chain_store: check_pplns_zone
+	note right #FFAAAA
+		Two tiers. In the zone: validate_share_block.
+		Below the prune depth: validate_below_pplns_depth
+		(PoW, uncles, size, tx count only).
+	end note
+
+	alt In PPLNS zone
+	validation_worker -> validation_worker: validate_share_block
+	else Below PPLNS depth
+	validation_worker -[#red]> validation_worker: validate_below_pplns_depth
+	end
+
+	group Organise Validated Block
+	validation_worker -> organise_worker: process_share_block
+	activate organise_worker
+
+	organise_worker <-[#red]-> chain_store: parent_state(prev_share_blockhash)
+	note right #FFAAAA
+		process_share_block gates on the PARENT before
+		any validation runs. This gate was missing.
+	end note
+
+	alt Parent Invalid or Unknown
+	organise_worker -[#red]> organise_worker: drop block
+	else Parent Pending
+	organise_worker -[#red]> organise_worker: buffer_block
+	else Parent Valid
+	organise_worker -[#red]> organise_worker: validate_mark_promote
+	organise_worker -> share_validator: validate_block_with_chain_context
+	activate share_validator
+	share_validator -> share_validator: validate timestamp
+	share_validator -> share_validator: validate bitcoin coinbase
+	share_validator -> share_validator: validate prevouts
+	organise_worker <- share_validator: Done
+	deactivate share_validator
+	alt Validation Success
+	organise_worker <-> chain_store: mark_block_valid
+	organise_worker <-[#red]-> chain_store: extend/reorg candidate chain
+	organise_worker <-[#red]-> chain_store: extend/reorg confirmed chain
+	organise_worker -> chain_store: update pplns accounting
+	organise_worker -> organise_worker: drain_pending_blocks
+	else Validation Recoverable Failure
+	organise_worker -> organise_worker: buffer block
+	else Validation Failure
+	organise_worker -> organise_worker: mark invalid
+	end
+	end
+
+	deactivate organise_worker
+	end
+	end
+	share_blocks <- validation_worker: Done
+	deactivate validation_worker
+
+else Existing Block already confirmed
+
+	share_blocks -[#red]> share_blocks: skip, no validation dispatch
+
+else New Block
+
+	share_blocks <-> share_validator: validate_share_header
+
+	activate share_blocks
+	share_blocks <-> share_validator: validate_block_size
+	share_blocks <-> share_validator: validate_merkle_root
+
+	note right #FFAAAA
+		The whole DoS gate. All three are satisfiable
+		for free from one harvested share:
+		- validate_share_header hashes bitcoin_header,
+		  which the attacker leaves untouched
+		- validate_block_size: 200 KB is AT the limit
+		- validate_merkle_root compares header.merkle_root
+		  to merkle(transactions), both attacker supplied
+	end note
+
+	share_blocks -> block_receiver: Mark received
+	deactivate share_blocks
+
+	activate block_receiver
+	block_receiver -[#red]> block_receiver: process_share_block
+	block_receiver <-[#red]-> chain_store: get_block_metadata
+
+	alt Already BlockValid or Invalid
+	block_receiver -[#red]> block_receiver: ignore
+
+	else Ancestry NOT ready (parent or uncle body missing)
+	block_receiver -[#red]> block_receiver: add_to_pending
+
+	note right #FFAAAA
+		**DoS VECTOR**
+		pending: HashMap<BlockHash, PendingBlock>
+		descendants: HashMap<BlockHash, Vec<BlockHash>>
+		No cap. No TTL. No eviction.
+
+		block_hash() covers merkle_root and
+		prev_share_blockhash, so every mutation is a
+		distinct key and dedup does not help.
+
+		Only two exits, neither can fire for a block
+		whose parent will never arrive:
+		- process_share_block re-run with ancestry ready
+		- drive_descendants on an ancestor commit
+	end note
+
+	else Ancestry ready
+	block_receiver -[#red]> block_receiver: validate_asert
+	block_receiver -[#red]> chain_store: add_share_block_and_organise_header
+
+	note right #FFAAAA
+		**SECOND VECTOR: stored BEFORE validation.**
+		add_share also runs add_sharechain_txs, so the
+		block's transactions enter the Outputs CF
+		having passed nothing but the gate above.
+	end note
+
+	block_receiver -[#red]> validation_worker: validate_block
+	note right #FFAAAA
+		Re-enters the same validation and organise
+		flow drawn under "Existing Block" above.
+	end note
+	block_receiver -[#red]> block_receiver: drive_descendants
+	end
+	deactivate block_receiver
+
+end
+
+receivers <-> chain_store: get missing blockhashes
+
+receivers -[#red]> receivers: is_current() ?
+
+note right #FFAAAA
+	request_headers_for_missing_blocks returns early
+	when the chain is not current. So while syncing we
+	buffer unknown-parent blocks AND skip the getheaders
+	that might have resolved them. Gate was missing.
+end note
+
+alt Chain is current
+	receivers -> swarm: GetShareHeaders
+else Not current
+	receivers -[#red]> receivers: skip getheaders
+end
+
+@enduml

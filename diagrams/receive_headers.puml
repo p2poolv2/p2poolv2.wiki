@@ -1,34 +1,98 @@
 @startuml
+
+title ShareHeaders receive path (red = corrections)
+
 swarm ->> p2p_message_handlers: Headers received
 p2p_message_handlers ->> receivers: handle_response
 note right
 Headers are received in response to GetHeaders request
 end note
 receivers ->> share_headers: handle_share_headers
-alt Full buffer received
-	share_headers <-> share_headers: validate_header_chain
-	note right
-	validate dag connectivity
-	validate pool difficilty (all headers meet required ASERT difficilty)
-	validate cummulative work > min cummulative chain work (reject spam chain from peer)
-	validate uncles available
+
+alt Empty batch
+
+	share_headers -[#red]> block_fetcher: trigger_block_fetch
+	note right #FFAAAA
+		Peer has nothing more. Start fetching bodies
+		for headers already organised. This branch
+		was missing.
 	end note
+
+else Non-empty batch
+
+	share_headers <-[#red]-> share_headers: validate_header_chain
+
+	note right #FFAAAA
+		Hoisted out of the batch-size alt. Validation
+		and organise run unconditionally; the size test
+		only picks what happens AFTERWARDS.
+
+		Per header:
+		- validate_header_minimum_difficulty
+		  (PoW of bitcoin_header vs declared bits,
+		   floored at MAX_POOL_TARGET)
+		- header.bits == ASERT expected_bits
+		  (a SEPARATE check, was conflated with above)
+		- parent present in batch or store
+		- declared uncles available
+		- dense height <= MAX_BLOCKS_PER_HEIGHT (per batch)
+		Batch total:
+		- cumulative work > min cumulative chain work
+
+		**NOT checked here: the timestamp.**
+		validate_timestamp (MAX_FUTURE_TIME_SECS and MTP)
+		runs only in validate_with_chain_context, i.e.
+		full block validation. So header.time is
+		unconstrained, and it feeds the ASERT target for
+		the next header in the batch.
+	end note
+
 	alt Validation Success
-	loop header in received headers
-	share_headers <-> chain_store: organise_header
+
+		loop header in received headers
+			share_headers <-> chain_store: organise_header
+		end
+
+		alt Full batch (len == MAX_HEADERS_IN_RESPONSE)
+			share_headers -[#red]> swarm: GetShareHeaders
+			note right #FFAAAA
+				request_next_headers. This send belongs
+				HERE, not after the alt: the retryable
+				branch below returns immediately, so as
+				drawn before it fired twice.
+			end note
+		else Partial batch (peer has no more headers)
+			share_headers <-> chain_store: get_candidate_blocks_missing_data
+			share_headers -> block_fetcher: fetch_blocks
+			note right
+				Manages backlog and list of pending blocks.
+				Fetches blocks in parallel using GetData.
+			end note
+		end
+
+	else Retryable error (missing parent / uncle)
+
+		share_headers -> swarm: GetShareHeaders
+		note right #FFAAAA
+			Deeper locator: lowest_anchor_height - 100.
+			Returns immediately after sending.
+		end note
+
+	else DenseHeight
+
+		share_headers -[#red]> swarm: Disconnect peer
+		note right #FFAAAA
+			Non-retryable branches were missing entirely.
+		end note
+
+	else Other non-retryable error
+
+		share_headers -[#red]> receivers: return Err
+
 	end
-	else Validation Recoverable Error
-	share_headers -> swarm: GetShareHeaders
-	end
-	share_headers -> swarm: GetShareHeaders
-else Partial buffer received (all headers receieved)
-	share_headers <-> chain_store: get_candidate_blocks_missing_data
-	share_headers -> block_fetcher: fetch_blocks
-	note right
-	Manages back log and list of pending blocks.
-	Fetched blocks in parallel using GetData
-	end note
+
 end
 
 block_fetcher -> swarm: GetData
+
 @enduml
