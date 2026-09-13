@@ -44,25 +44,27 @@ RPC endpoint for bitcoind.
 
 In theory, an average of two hops is the latency required to broadcast
 a share across the the network. With a thousand nodes in the network
-(log 1000 2) ~= 10 connections per node. Our goal is to aim for at
-least 50 connections per node and with a 1000 node network we get a
+`(log 1000 2) ~= 10` connections per node. Our goal is to aim for at
+least 10 connections per node and with a 1000 node network we get a
 diameter of about two hops.
 
-With a well connected graph where each node connects to 50 other
+With a well connected graph where each node connects to 10 other
 nodes, and assuming two hop latency for a share, with each latency
 assumed to be 300ms, we get expected number of shares per 10s interval
 as 1.06 (see [[Expected Number of Shares]]). For the rest of this
 discussion we simply assuming one share per 10 second interval.
 
 Each compact block is about 20-30kB and broadcast one share in every
-ten second interval results in storage requirement of about (/ (* (*
-30 1024) 8640) (* 1024 1024 1024.0)) ~ 250 MB per day. We use as the
-average share rate.
+ten second interval results in storage requirement of about `(/ (* 30
+8640) 1024.0)` ~ `250 MB` per day using 30kB size. This is around `(*
+250 14)` 3.5GB for a fortnight worth of shares. We use as the average
+share rate. Two weeks is our PPLNS window we always retain data for,
+see [[Pruning]].
 
 ## Bandwidth Required
 
 We find the bandwidth required at a node when receiving one share
-every ten seconds. Each received share is gossiped to 50 other nodes,
+every ten seconds. Each received share is gossiped to 10 other nodes,
 which results in a strong connections between nodes - and gives a high
 probabiliy of a strongly connected graph where each node has a path to
 each other node.
@@ -70,32 +72,32 @@ each other node.
 ### Bandwidth Requirement and Latency Concerns
 
 Each node receives one share every ten seconds and has to re-transmit
-them to all 50 peers.
+them to all 10 peers.
 
-Incoming Bandwidth: (* 0.1 30) = 3 kB/s = 24 kbps
+Incoming Bandwidth: `(/ 30 10) = 3 kB/s = 24 kbps`
 
-Outgoing Bandwidth (50 peers): (* 0.1 30 50) = 150 kB/s = (/ (* 150.0 8) 1024) = 1.2 Mbps
+Outgoing Bandwidth (10 peers): `(* 0.1 30 10) = 30 kB/s = (/ (* 30.0 8) 1024) = 0.23 Mbps`
 
 We should add a buffer of the compact block transaction requests with
-10% overhead to outgoing bandwidth and this gives us a peak bandwidth
-requirement of **1.5 Mbps for outgoing bandwidth**.
+10% overhead to outgoing bandwidth and this gives us a average bandwidth
+requirement of **0.25 Mbps for outgoing bandwidth**.
 
 However, these shares are not transmitted over a ten second period,
 but instead have to be sent out as soon as possible. So instead of
-bandwidth required, we work out the latency to transmit a share to 50
+bandwidth required, we work out the latency to transmit a share to 10
 peers at various upload bandwidths available.
 
-| Upload Bandwidth </br>(Mbps) | Latency - 1 peer </br>(ms) | Latency - 10 peer </br>(ms) | Latency - 50 peers </br>(ms) |
-|:-----------------------------|:---------------------------|-----------------------------|------------------------------|
-| 10                           | 24.6                       | 246                         | 1230                         |
-| 100                          | 2.4                        | 24                          | 123                          |
-| 1000                         | 0.25                       | 2.5                         | 12                           |
+With 10 peers, at various uplink bandwidths the latency to broadcast a
+compact to the last peer is:
 
+| Upload Bandwidth </br>(Mbps) | Latency - 10 peer </br>(ms)                     |
+|:-----------------------------|:------------------------------------------------|
+| 10                           | `(* (/ (/ (* 10 30 8 ) 1024) 10.0) 1000)` = 200 |
+| 100                          | 20                                              |
+| 1000                         | 2                                               |
 
-Seeing the high latency for smaller bandwidth nodes, we will
-dynamically adjust the number of peers in response to the latency of
-transmitting messages to peers. We will still maintain a minimum of 10
-peers at each node.
+With 100Mbps we still have a latency of 20ms before the last peer is
+sent the compact block.
 
 We will not drop low bandwidth peers as it hurts the network
 connectivity, and we don't want nodes to get into the "chasing
@@ -128,15 +130,14 @@ a p2poolv2 node to monitor the health of their miners.
 
 For the local view, we store shares as tuples of user identifier, the
 difficulty, the extranonces and the merkle root. This lets all users
-of a node to validate their proportion of the work on the node. Just
-like in Hydrapool we provide an API for third parties to download all
-jobs and mining submit messages and validate the shares accounted for
-by the node.
+of a node validate their proportion of the work on the node.
 
 Note that the local view doesn't impact the ability to validate all
 the share on the P2Poolv2's sharechain - the sharechain is fully
 validated as the shares are all bitcoin blocks that can be validated
 to match p2poolv2's network difficulty.
+
+[TODO: Add screenshot]
 
 ## Global View
 
@@ -147,3 +148,5 @@ sharechain. These include
    in the share chain.
 2. Filter share chain for a user - the same view as above filtered for
    a certain miner.
+
+[TODO: Add screenshot]
