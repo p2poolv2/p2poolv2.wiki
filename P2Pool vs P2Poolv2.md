@@ -123,7 +123,7 @@ other market makers) for BTC. This is the central idea in P2Poolv2's
 payment mechanism.
 
 [[Sharechain Design]] captures the design of P2Poolv2 share chain and
-[[Trading Shares For Bitcoin]] explains how the share trading market
+[[Payout mechanism - Trading Shares For Bitcoin]] explains how the share trading market
 will be developed on P2Poolv2's sharechain. [[Shares For Small Miners]]
 shows how even small home miners can earn a share once every
 two weeks with a high probability, making sure they get at least one

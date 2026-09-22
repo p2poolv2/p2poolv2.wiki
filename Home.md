@@ -1,35 +1,20 @@
-Welcome to the P2Poolv2 wiki. See documentation below. Reach us on our
-chat at [Matrix](https://matrix.to/#/#p2poolv2:matrix.org). Visit our github project:
-[Reboot P2Pool](https://github.com/orgs/p2poolv2/projects/1).
+Welcome to the P2Poolv2 wiki. The sidebar lists every page, grouped by
+topic. Reach us on our chat at [Matrix](https://matrix.to/#/#p2poolv2:matrix.org).
+Visit our github project: [Reboot P2Pool](https://github.com/orgs/p2poolv2/projects/1).
 
 ---
 
-Follow the links to read the docs:
+## New here?
 
-1. [[Developer Setup Notes]]
-1. [[P2Pool vs P2Poolv2]]
-1. [[System Design]]
-1. [[Shares For Small Miners]]
-1. [[Uncle Blocks]]
-1. [[Sharechain Design]]
-   1. [[Sharechain Blocks and Commitments]]
-   1. [[Pruning]]
-1. [[Share Broadcast and Storage]]
-   1. [[Miner Share Address]]
-1. [[Payout mechanism - Trading Shares For Bitcoin]]
-1. [[Compact Blocks]]
-1. [[Delta Encoding of Shares, Erlay and Compact Blocks]]
-1. [[Multiple Development Nodes]]
-1. [[Presentations]]
-1. [[Comparison with DATUM and SV2]]
-1. [[Using Stratum v2]]
-1. [[Scale and P2P Network Size]]
-1. [[P2Poolv2 Mining TUI]]
-1. [[TLA+ Specifications]]
-1. [[Payouts PPLNS With Decay]]
-1. [[Load Testing]]
-1. [[Dashboards]]
-1. [[Testnet4 Plan]]
+Start with [[System Design]] for the overview, then [[P2Pool vs P2Poolv2]]
+for what we change and why. From there:
+
+- [[Sharechain Design]] — how shares chain together, and the core data structure
+- [[Payout mechanism - Trading Shares For Bitcoin]] — how miners get paid, non custodially
+- [[Shares For Small Miners]] — what participating looks like if you are not a large miner
+- [[Developer Setup Notes]] — to get a node running locally
+
+Every page is listed in the sidebar, grouped by topic.
 
 ---
 
