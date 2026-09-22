@@ -24,6 +24,7 @@
 - [[Compact Blocks]]
 - [[Delta Encoding|Delta Encoding of Shares, Erlay and Compact Blocks]]
 - [[Scale and P2P Network Size]]
+- [[Database Design]]
 
 **Payouts & Markets**
 
