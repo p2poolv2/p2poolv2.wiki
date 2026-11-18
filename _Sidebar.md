@@ -28,6 +28,7 @@
 
 **Payouts & Markets**
 
+- [[Testnet5 Payout Scheme - Raffled Tail]]
 - [[Trading Shares for BTC|Payout mechanism - Trading Shares For Bitcoin]]
 - [[Payouts PPLNS With Decay]]
 - [[Miner Share Address]]

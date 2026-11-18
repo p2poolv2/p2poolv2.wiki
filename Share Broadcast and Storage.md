@@ -36,17 +36,69 @@ blocks as used in bitcoind. Once mature p2poolv2's nodes should
 connect to and leverage [FIBER](https://bitcoinfibre.org/) as well.
 
 It is also relevant here that all the p2poolv2 nodes will be connected
-to each other over at most two hops. This information will be shared
+to each other over a small number of hops (see [Number of
+Hops](#number-of-hops) below). This information will be shared
 by p2poolv2 node with the bitcoin nodes to improve connectivity even
 further. See
 [addnode](https://developer.bitcoin.org/reference/rpc/addnode.html)
 RPC endpoint for bitcoind.
 
-In theory, an average of two hops is the latency required to broadcast
-a share across the the network. With a thousand nodes in the network
-`(log 1000 2) ~= 10` connections per node. Our goal is to aim for at
-least 10 connections per node and with a 1000 node network we get a
-diameter of about two hops.
+### Number of Hops
+
+We model the p2poolv2 network as a random $r$-regular graph: $n$
+nodes, each with $r$ peers. The diameter of this graph is the number
+of hops a share needs to reach the farthest node.
+
+We use the bounds proved by Bollobás and Fernandez de la Vega for
+almost every $r$-regular graph of order $n$, with $r \ge 3$ fixed and
+$n \to \infty$:
+
+> **Theorem 1.** Let $r \ge 3$ and $\varepsilon > 0$ be fixed and
+> define $d = d(n)$ as the least integer satisfying
+> $$(r-1)^{d-1} \ge (2+\varepsilon)\, r n \log n.$$
+> Then a.e. $r$-regular graph of order $n$ has diameter at most $d$.
+>
+> **Theorem 3.** The diameter of a.e. $r$-regular graph of order $n$
+> is at least
+> $$\lfloor \log_{r-1} n \rfloor + \left\lfloor \log_{r-1} \log n -
+> \log_{r-1} \frac{6r}{r-2} \right\rfloor + 1.$$
+>
+> — B. Bollobás and W. Fernandez de la Vega, "The diameter of random
+> regular graphs", *Combinatorica* 2(2), 1982, pp. 125–134.
+
+Together these give
+$\text{diam} = \log_{r-1} n + \log_{r-1} \log n + O(1)$.
+
+The paper closes with a conjecture, not proved there, that for large
+$r$ the diameter lies between $d_1$, the largest integer with
+$r(r-1)^{d_1-1} \le (2-\varepsilon)\, n \log n$, and $d_2$, the
+smallest integer with $r(r-1)^{d_2-1} \ge (2+\varepsilon)\, n \log n$.
+
+Applying these with $\log$ as the natural log and $\varepsilon \to 0$:
+
+| Nodes $n$ | Peers $r$ | Lower bound (Thm 3) | Upper bound (Thm 1) | Conjectured range |
+|:----------|:----------|:--------------------|:--------------------|:------------------|
+| 1,000     | 10        | 3                   | 7                   | 4–5               |
+| 1,000     | 20        | 3                   | 6                   | 3–4               |
+| 1,000     | 33        | 2                   | 5                   | 2–3               |
+| 10,000    | 10        | 5                   | 8                   | 5–6               |
+| 10,000    | 20        | 4                   | 7                   | 4–5               |
+| 10,000    | 33        | 3                   | 6                   | 3–4               |
+
+The theorems are asymptotic, so at a thousand nodes the bounds are
+indicative only, and the proved bounds are wide. With 10 peers per
+node, a share needs between 3 and 7 hops to reach every node in a 1000
+node network, and probably 4 or 5.
+
+A diameter of two hops is not reachable with a practical number of
+peers. Even the conjectured bound needs $r(r-1) \ge 2 n \log n$, or
+about 119 peers per node for 1000 nodes.
+
+Here $r$ is the total number of connections a share is relayed over,
+inbound and outbound together, not just the connections a node dials.
+
+Network size enters through $\log_{r-1} n$: each ten-fold increase in
+$n$ adds about one hop.
 
 With a well connected graph where each node connects to 10 other
 nodes, and assuming two hop latency for a share, with each latency

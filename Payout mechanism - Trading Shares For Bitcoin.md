@@ -1,10 +1,4 @@
 
-# TL;DR
-
-**Note:This is slightly outdated. We will publish an update soon.**
-
-## Miner Trading Experience
-
 We want to provide the equivalent of the following trading experience
 to the miner.
 
